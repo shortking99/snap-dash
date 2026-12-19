@@ -36,9 +36,9 @@ td.nm{min-width:190px}
 .lock{max-width:420px;margin:40px auto;padding:0 16px}.lock input{width:100%;font:16px Figtree,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);margin:8px 0}
 .lock button{border-color:var(--ink);color:var(--ink)}
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
-</style></head><body>
+</style><script>window.onerror=function(m,u,l){var e=document.getElementById("st");if(e)e.textContent="Error: "+m+" (line "+l+")"};</script></head><body>
 <header><div class="w"><div class="top"><h1>Snap live</h1><div><button id="bt" aria-pressed="true">Today</button> <button id="by" aria-pressed="false">Yesterday</button></div></div><div id="st">Loading…</div></div></header>
-<main class="w" id="m">
+<main class="w" id="m" hidden>
 <div class="vd n" id="vd">Loading…</div>
 <div class="kp" id="kp"></div>
 <h2>By product</h2><p class="sub">Snap purchases. CPA green = under target, amber = over cap but under breakeven, red = over breakeven or a full target spent with no purchase.</p>
@@ -49,7 +49,7 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <div class="bar"><button id="fa" aria-pressed="true">All</button><button id="fc" aria-pressed="false">CLD only</button><button id="fh" aria-pressed="false">high bd only</button></div>
 <div class="scroll"><table id="ct"></table></div>
 </main>
-<div class="lock" id="lk" hidden><h2>Locked</h2><p class="sub">Open this page with your private link, or paste your key.</p><input id="ki" type="password" autocomplete="off" aria-label="Key"><button id="kb">Open</button></div>
+<div class="lock" id="lk"><h2>Locked</h2><p class="sub">Open this page with your private link, or paste your key.</p><input id="ki" type="password" autocomplete="off" aria-label="Key"><button id="kb">Open</button></div>
 <footer class="w">Snap data straight from the Snapchat API, refreshed by GitHub every ~5 minutes (GitHub can run a few minutes late). The page reloads the data every minute. Day = KSA day.</footer>
 <script>
 {
@@ -70,9 +70,9 @@ async function dec(b64){const raw=Uint8Array.from(atob(b64.trim()),c=>c.charCode
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']);
  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},k,ct)))}
-async function load(){if(!key){$('m').hidden=true;$('lk').hidden=false;return}
+async function load(){if(!key){$('m').hidden=true;$('lk').hidden=false;$('st').textContent='Type your DASH_KEY below to open.';return}
  try{const r=await fetch('data.enc?t='+Date.now(),{cache:'no-store'});D=await dec(await r.text());try{localStorage.setItem('snapk',key)}catch(e){}$('m').hidden=false;$('lk').hidden=true;render()}
- catch(e){if(!D){$('m').hidden=true;$('lk').hidden=false;$('st').textContent='Could not open the data. Check your key.'}}}
+ catch(e){if(!D){$('m').hidden=true;$('lk').hidden=false;$('st').textContent='Could not open: '+(e&&e.name==='OperationError'?'wrong key, type it again':(e&&e.message||e))}}}
 function render(){if(!D)return;const S=day?D.y:D.t;const mins=Math.round((Date.now()-new Date(D.at))/6e4);
  $('st').textContent=`Snap data from ${new Date(D.at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} (${mins<1?'just now':mins+' min ago'}) · ${day?'Yesterday':'Today'} ${day?D.yday:D.today} KSA`;
  const rows=D.c.filter(c=>S[c.id]).map(c=>{const [sp,pu,im,sw]=S[c.id];return{...c,sp,pu,im,sw,p:prod(c.n)}});
