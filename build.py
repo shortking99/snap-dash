@@ -5,9 +5,25 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
 A = os.environ.get('SNAP_AD_ACCOUNT', 'b8187878-54b5-4c21-aedd-c01bab6e6faa')
 TZ = datetime.timezone(datetime.timedelta(hours=3))
-r = json.load(urllib.request.urlopen('https://accounts.snapchat.com/login/oauth2/access_token', urllib.parse.urlencode({
-    'grant_type': 'refresh_token', 'client_id': os.environ['SNAP_CLIENT_ID'], 'client_secret': os.environ['SNAP_CLIENT_SECRET'],
-    'refresh_token': os.environ['SNAP_REFRESH_TOKEN']}).encode(), timeout=30))
+CID = os.environ.get('SNAP_CLIENT_ID') or '3d0daea9-147a-431e-9fe1-c687fbbe48db'
+def _key(salt): return PBKDF2HMAC(hashes.SHA256(), 32, salt, 100000).derive(os.environ['DASH_KEY'].encode())
+def seal(b):
+    salt, iv = os.urandom(16), os.urandom(12); return base64.b64encode(salt + iv + AESGCM(_key(salt)).encrypt(iv, b, None)).decode()
+def unseal(t):
+    raw = base64.b64decode(t); return AESGCM(_key(raw[:16])).decrypt(raw[16:28], raw[28:], None)
+def oauth(form):
+    form.update({'client_id': CID, 'client_secret': os.environ['SNAP_CLIENT_SECRET']})
+    return json.load(urllib.request.urlopen('https://accounts.snapchat.com/login/oauth2/access_token', urllib.parse.urlencode(form).encode(), timeout=30))
+code = os.environ.get('SNAP_CODE', '').strip()
+if 'code=' in code: code = urllib.parse.parse_qs(urllib.parse.urlparse(code).query).get('code', [''])[0]
+if code:
+    r = oauth({'grant_type': 'authorization_code', 'code': code, 'redirect_uri': 'https://example.com/callback'})
+    open('token.enc', 'w').write(seal(r['refresh_token'].encode())); print('new token saved')
+else:
+    rt = os.environ.get('SNAP_REFRESH_TOKEN') or (unseal(open('token.enc').read()).decode() if os.path.exists('token.enc') else None)
+    if not rt: raise SystemExit('Not connected yet: run the workflow by hand and paste the Snap link with code=')
+    r = oauth({'grant_type': 'refresh_token', 'refresh_token': rt})
+    if r.get('refresh_token') and r['refresh_token'] != rt: open('token.enc', 'w').write(seal(r['refresh_token'].encode()))
 TOK = r['access_token']
 def get(url, params=None):
     if params: url += '?' + urllib.parse.urlencode(params)
@@ -48,10 +64,7 @@ try:
         H[t['start_time'][:13]] = round(t['stats'].get('spend', 0) / 1e6, 2)
 except Exception as ex: print('hourly failed', ex)
 data = json.dumps({'at': now.isoformat(timespec='seconds'), 'today': str(today), 'yday': str(yday), 'c': C, 't': T, 'y': Y, 'h': H}, ensure_ascii=False).encode()
-salt, iv = os.urandom(16), os.urandom(12)
-key = PBKDF2HMAC(hashes.SHA256(), 32, salt, 100000).derive(os.environ['DASH_KEY'].encode())
-blob = salt + iv + AESGCM(key).encrypt(iv, data, None)
 os.makedirs('site', exist_ok=True)
-open('site/data.enc', 'w').write(base64.b64encode(blob).decode())
+open('site/data.enc', 'w').write(seal(data))
 import shutil; shutil.copy('index.html', 'site/index.html')
 print('ok', len(C), 'campaigns', sum(v[0] for v in T.values()), 'spend today')
