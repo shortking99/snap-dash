@@ -33,7 +33,7 @@ td.nm{min-width:190px}
 .cg{color:var(--good);font-weight:800}.cb{color:var(--bad);font-weight:800}.cw{color:var(--warn);font-weight:800}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--mut)}.dot.cg{background:var(--good)}.dot.cb{background:var(--bad)}.dot.cw{background:var(--warn)}
 .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.bar button{border-color:var(--rule);color:var(--ink)}.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.lock{max-width:420px;margin:40px auto;padding:0 16px}.lock input{width:100%;font:16px Figtree,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);margin:8px 0}
+.lock{max-width:420px;margin:40px auto;padding:0 16px}.lock input{width:100%;border:2px solid var(--ink)!important;font:16px Figtree,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);margin:8px 0}
 .lock button{border-color:var(--ink);color:var(--ink)}
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 </style><script>window.onerror=function(m,u,l){var e=document.getElementById("st");if(e)e.textContent="Error: "+m+" (line "+l+")"};</script></head><body>
@@ -52,7 +52,7 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <div class="lock" id="lk"><h2>Locked</h2><p class="sub">Open this page with your private link, or paste your key.</p><input id="ki" type="password" autocomplete="off" aria-label="Key"><button id="kb">Open</button></div>
 <footer class="w">Snap data straight from the Snapchat API, refreshed by GitHub every ~5 minutes (GitHub can run a few minutes late). The page reloads the data every minute. Day = KSA day.</footer>
 <script>
-{
+(()=>{"use strict";
 const PROD=[['SA040501FPTO0099','Hair oil',5.31,5],['SA030103BJN599','Doulab',9.02,6],['SA030107TAG799','Steam cleaner',6.60,5.36],['SA030104CSNEW0099','Bathroom',7.37,5.5],['SA030401TIW799','Cake maker',null,5.4],['SA030104MUO399','Chaffat',5.36],['SA030401SHMS02','Chaffat 4"',4.38],['SA050402SZ0099','Saroukh',6.02],['SA0301010TY099','Paint brush',2.93],['SA030102QBH399','Tahseen',5.30],['SA030106GKY399','Quran speaker',7.10],['SA030101AD0099','Kawaya',3.69],['SA030104GW0099','Corner organiser',5.01],['SA050106A1GUNAKX2','Foam gun 48V',2.17],['SA050106A1GUN1AX2','Foam gun 520W',4.71],['SA050201GTGM99','Workout',3.58,4.5],['SA050101ZOZX0099','Dash cam'],['SA05100130099','BBQ table']].map(([sku,n,be,cap])=>({sku,n,be,cap}));
 const AVG=5.64;
 const KW=[['workout','SA050201GTGM99'],['doulab','SA030103BJN599'],['steam','SA030107TAG799'],['chaffat','SA030104MUO399'],['saroukh','SA050402SZ0099'],['table','SA05100130099'],['dash','SA050101ZOZX0099'],['bath','SA030104CSNEW0099'],['cake','SA030401TIW799'],['oil','SA040501FPTO0099'],['kawaya','SA030101AD0099'],['gun','SA050106A1GUN1AX2']];
@@ -96,5 +96,5 @@ const setF=f=>{flt=f;for(const [i,v] of [['fa','all'],['fc','cld'],['fh','hb']])
 $('bt').onclick=()=>setDay(0);$('by').onclick=()=>setDay(1);$('fa').onclick=()=>setF('all');$('fc').onclick=()=>setF('cld');$('fh').onclick=()=>setF('hb');
 $('kb').onclick=()=>{key=$('ki').value.trim();load()};
 load();setInterval(load,60000);setInterval(render,30000);
-}
+})();
 </script></body></html>
