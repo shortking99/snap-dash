@@ -37,6 +37,7 @@ for op in ops:
         print('SQUAD', o['id'][:8], o['name'][:30], 'bid', old / 1e6, '->', new / 1e6, 'status', o['status'])
         if op.get('expect_old') and old != op['expect_old']: print('  unexpected old bid, skipping'); continue
         o['bid_micro'] = new
+        if 'budget_micro' in op: print('  budget', o['daily_budget_micro']/1e6, '->', op['budget_micro']/1e6); o['daily_budget_micro'] = op['budget_micro']
         c, j = call('PUT', f"{B}/campaigns/{o['campaign_id']}/adsquads", {'adsquads': [o]})
         print('  PUT', c, (j if c != 200 else j['adsquads'][0]['sub_request_status']))
         c, j = call('GET', f"{B}/adsquads/{op['id']}"); print('  now bid', j['adsquads'][0]['adsquad']['bid_micro'] / 1e6)
