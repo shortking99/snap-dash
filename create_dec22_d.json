@@ -1,0 +1,20 @@
+[
+ {
+  "template_campaign": "ac8dde34-7375-4f7b-95a7-618575b29e5e",
+  "template_squad": "08033d52-e94f-414b-b259-bdbc5ea6c3df",
+  "template_ad": "cfbebfeb-1d45-4f53-b051-ffcff6afc72b",
+  "name": "fresh test - workout - target - 6-2 - CLD",
+  "bid_micro": 4250000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "workout 6-2 - CLD",
+    "5a96152c-d220-475e-8e42-4319f7d45444"
+   ],
+   [
+    "workout 6-3 - CLD",
+    "9394f44a-8129-4b89-9385-f64e9c15fc2b"
+   ]
+  ]
+ }
+]
