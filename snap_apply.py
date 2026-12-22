@@ -31,7 +31,9 @@ for op in ops:
     else:
         c, j = call('GET', f"{B}/adsquads/{op['id']}")
         o = j['adsquads'][0]['adsquad']
-        old = o['bid_micro']; new = old + op['delta_micro']
+        old = o['bid_micro']; new = old + op.get('delta_micro', 0)
+        if 'status' in op:
+            print('  status', o['status'], '->', op['status']); o['status'] = op['status']
         print('SQUAD', o['id'][:8], o['name'][:30], 'bid', old / 1e6, '->', new / 1e6, 'status', o['status'])
         if op.get('expect_old') and old != op['expect_old']: print('  unexpected old bid, skipping'); continue
         o['bid_micro'] = new
