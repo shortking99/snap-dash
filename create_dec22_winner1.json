@@ -1,0 +1,86 @@
+[
+ {
+  "template_campaign": "ac8dde34-7375-4f7b-95a7-618575b29e5e",
+  "template_squad": "08033d52-e94f-414b-b259-bdbc5ea6c3df",
+  "template_ad": "cfbebfeb-1d45-4f53-b051-ffcff6afc72b",
+  "name": "vid winner 1 - workout - workout 6-2 - SA050201GTGM99 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "workout 6-2 - CLD",
+    "5a96152c-d220-475e-8e42-4319f7d45444"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7c516caf-3b74-437c-85ad-4904e879a0aa",
+  "template_squad": "bc8d2790-221f-441e-ad4d-a9ae3c272556",
+  "template_ad": "b0d2eba0-c443-476c-a08b-009da2068149",
+  "name": "vid winner 1 - oil - oil refresh c23a7579 - SA040501FPTO0099 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "oil refresh c23a7579 - CLD",
+    "c23a7579-00d4-48ec-9d38-21e6e97c90c4"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "name": "vid winner 1 - doulab - dlb ai 1 june - SA030103BJN599 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "dlb ai 1 june - CLD",
+    "6cbddf89-7aac-44f9-a6ae-7c1378648ac0"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7d9c94ca-7c47-45b8-8ebe-c9bb2e66ec68",
+  "template_squad": "d704f2c7-c397-4a2a-8287-1a2c022e6d4f",
+  "template_ad": "9aa6d106-2bf2-41a0-a253-f05397dd3085",
+  "name": "vid winner 1 - chaffat - chf 1 - SA030104MUO399 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "chf 1 49899ea3 - CLD",
+    "49899ea3-3dd8-4620-9e5e-f52977383cbb"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "6d24ab86-2e77-46c8-a401-8e97eefa9eb3",
+  "template_squad": "1fd21a4f-2aa8-4023-9d7e-a22ad62dd8fa",
+  "template_ad": "beb0811c-c36c-4200-9012-59448bbf1057",
+  "name": "vid winner 1 - saroukh - srkh - SA050402SZ0099 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "srkh 253ef2a9 - CLD",
+    "253ef2a9-576f-4822-ad86-3f3834024503"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "91521396-008e-405a-9d90-7b1327bf05f3",
+  "template_squad": "51d0e697-b69e-42ba-b60d-88a84eaf14f3",
+  "template_ad": "3e7aaa5e-a4c5-43a6-ada8-428321670c9e",
+  "name": "vid winner 1 - steam - stm 2cf2 - SA030107TAG799 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "stm 2cf2 - CLD",
+    "cd659880-c527-4233-aab5-ee30b14fb543"
+   ]
+  ]
+ }
+]
