@@ -1,0 +1,3 @@
+[{"type":"squad","id":"0935b232-acea-31ce-8a3d-8faa4f80df00","delta_micro":0,"status":"PAUSED"},
+ {"type":"squad","id":"9849071b-4c2e-32e9-8649-feee8367ac8a","delta_micro":0,"status":"PAUSED"},
+ {"type":"squad","id":"97eb0070-cc48-3b0c-948f-82fac5397ce9","delta_micro":-500000,"expect_old":4250000}]
