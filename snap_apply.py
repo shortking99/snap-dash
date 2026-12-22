@@ -19,6 +19,9 @@ def call(m, url, body=None):
 B = 'https://adsapi.snapchat.com/v1'
 ops = json.load(open(sys.argv[1]))
 for op in ops:
+    if op['type'] == 'ad_info':
+        c, j = call('GET', f"{B}/ads/{op['id']}"); a = j['ads'][0]['ad'] if c == 200 else {}
+        print('AD', op['id'][:8], {k: a.get(k) for k in ('status','review_status','review_status_details','delivery_status')}); continue
     if op['type'] == 'campaign':
         c, j = call('GET', f"{B}/campaigns/{op['id']}")
         o = j['campaigns'][0]['campaign']
