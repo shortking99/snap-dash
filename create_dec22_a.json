@@ -1,0 +1,28 @@
+[
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "e22e6866-31ce-4e1f-92ea-5b861c1080d0",
+  "name": "fresh test - doulab - target - SA030103BJN599 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 25000000,
+  "ads": [
+   [
+    "dlb 1 - CLD",
+    "463ac6d9-f2fb-488d-acda-2cbb9ea68937"
+   ],
+   [
+    "dlb ai 1 june - CLD",
+    "6cbddf89-7aac-44f9-a6ae-7c1378648ac0"
+   ],
+   [
+    "dlb ai 1 - CLD",
+    "5ea1b7c0-19d4-42b2-a0f2-e7d4607b3035"
+   ],
+   [
+    "old 1 - CLD",
+    "576e608e-5f23-4b0a-b598-56345428d9da"
+   ]
+  ]
+ }
+]
