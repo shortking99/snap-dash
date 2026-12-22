@@ -6,6 +6,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    environment: github-pages
     steps:
       - uses: actions/checkout@v4
       - run: python3 snap_write_test.py
