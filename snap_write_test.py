@@ -2,6 +2,18 @@
 import os, json, urllib.request, urllib.parse, urllib.error
 A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
 CID = '5556fa8f-db01-4f7f-b9f8-8b1073eb4c2b'
+import base64
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
+def unseal(b64, pw):
+    raw = base64.b64decode(b64.strip())
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=raw[:16], iterations=100000).derive(pw.encode())
+    return AESGCM(key).decrypt(raw[16:28], raw[28:], None).decode()
+os.environ.setdefault('SNAP_CLIENT_ID', '3d0daea9-147a-431e-9fe1-c687fbbe48db')
+if not os.environ.get('SNAP_CLIENT_ID'): os.environ['SNAP_CLIENT_ID'] = '3d0daea9-147a-431e-9fe1-c687fbbe48db'
+if not os.environ.get('SNAP_REFRESH_TOKEN'):
+    os.environ['SNAP_REFRESH_TOKEN'] = unseal(open('token.enc').read(), os.environ['DASH_KEY'])
 for k in ('SNAP_CLIENT_ID', 'SNAP_CLIENT_SECRET', 'SNAP_REFRESH_TOKEN'):
     print(k, 'set' if os.environ.get(k) else 'EMPTY', len(os.environ.get(k, '')))
 try:
