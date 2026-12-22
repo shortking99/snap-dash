@@ -1,0 +1,54 @@
+[
+ {
+  "template_campaign": "7d9c94ca-7c47-45b8-8ebe-c9bb2e66ec68",
+  "template_squad": "d704f2c7-c397-4a2a-8287-1a2c022e6d4f",
+  "template_ad": "9aa6d106-2bf2-41a0-a253-f05397dd3085",
+  "name": "fresh test - chaffat - target - SA030104MUO399 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 25000000,
+  "ads": [
+   [
+    "chf 1 - CLD",
+    "49899ea3-3dd8-4620-9e5e-f52977383cbb"
+   ],
+   [
+    "chaf nov - CLD",
+    "303a9bbd-6402-4347-9e58-e901a5aad44a"
+   ],
+   [
+    "chf 1 b - CLD",
+    "bb34c6c3-1c81-46cb-901d-e1d40bd24ea0"
+   ],
+   [
+    "chf 1 c - CLD",
+    "e946065e-515b-4187-8a5d-34a4c76c29f8"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "e3e99b50-4502-45f3-aab9-66602899addc",
+  "template_squad": "1b27d704-4bd8-44fd-b1c1-b13a9fac0158",
+  "template_ad": "de91295e-981f-4964-81b5-c06a18d395ea",
+  "name": "fresh test - oil - target - SA040501FPTO0099 - CLD",
+  "bid_micro": 3750000,
+  "daily_budget_micro": 25000000,
+  "ads": [
+   [
+    "oil new a - CLD",
+    "e77b8af0-c50b-412b-abb0-60759082af1c"
+   ],
+   [
+    "oil new b - CLD",
+    "d350cfb4-8796-4dac-afa2-67f685326e43"
+   ],
+   [
+    "oil new c - CLD",
+    "f1f78146-24f0-44e9-a933-d7f9e63079b5"
+   ],
+   [
+    "oil 12 nov - CLD",
+    "593d2786-36a3-4a52-a524-99d77f378143"
+   ]
+  ]
+ }
+]
