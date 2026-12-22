@@ -1,0 +1,80 @@
+[
+ {
+  "template_campaign": "91521396-008e-405a-9d90-7b1327bf05f3",
+  "template_squad": "51d0e697-b69e-42ba-b60d-88a84eaf14f3",
+  "template_ad": "3e7aaa5e-a4c5-43a6-ada8-428321670c9e",
+  "name": "fresh test - steam - target - SA030107TAG799 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 25000000,
+  "ads": [
+   [
+    "stm 2cf2 - CLD",
+    "cd659880-c527-4233-aab5-ee30b14fb543"
+   ],
+   [
+    "child steam - CLD",
+    "62b018cd-03eb-45ab-8a39-f24a39b4288a"
+   ],
+   [
+    "stm 2cf2 UTM - CLD",
+    "068ff833-4535-4dbc-b20d-3768967c9145"
+   ],
+   [
+    "stm 2cf2 b - CLD",
+    "e067bd30-b8bc-49b7-b1ed-73fa25ce8251"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "6d24ab86-2e77-46c8-a401-8e97eefa9eb3",
+  "template_squad": "1fd21a4f-2aa8-4023-9d7e-a22ad62dd8fa",
+  "template_ad": "beb0811c-c36c-4200-9012-59448bbf1057",
+  "name": "fresh test - saroukh - target - SA050402SZ0099 - CLD",
+  "bid_micro": 3750000,
+  "daily_budget_micro": 25000000,
+  "ads": [
+   [
+    "srkh a - CLD",
+    "253ef2a9-576f-4822-ad86-3f3834024503"
+   ],
+   [
+    "srkh b - CLD",
+    "af2bdf83-428e-4f29-8a54-1153b0703ead"
+   ],
+   [
+    "srkh c - CLD",
+    "34db2298-a4d5-4ba7-abb7-0738a2f05d1f"
+   ],
+   [
+    "srkh d - CLD",
+    "4f41a70f-f050-480f-b088-05fed3d05e5a"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "b5fb4b8d-7d61-40fe-a926-25de07b929cf",
+  "template_squad": "56159621-828e-41d1-a22b-a3bc0d4b22ab",
+  "template_ad": "b20c7a78-316c-4a44-821b-dcc43d922ec8",
+  "name": "fresh test - bathroom - target - SA030104CSNEW0099 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 25000000,
+  "ads": [
+   [
+    "17 oct - CLD",
+    "121b0e26-6592-4f55-a11b-20d4c5b2ad1d"
+   ],
+   [
+    "bath b - CLD",
+    "b96c1058-250f-4b93-8f29-780c360f73d3"
+   ],
+   [
+    "bath c - CLD",
+    "3a2227b3-294e-4e55-8336-ee9e9a89fb67"
+   ],
+   [
+    "bath d - CLD",
+    "f244deeb-be30-4b72-859a-03061b2061ae"
+   ]
+  ]
+ }
+]
