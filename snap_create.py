@@ -35,7 +35,7 @@ for s in specs:
         if r0.get('sub_request_status') != 'SUCCESS': print('CAMPAIGN FAIL', json.dumps(r0)[:800]); continue
         cid = r0['campaign']['id']; print('CAMPAIGN', cid, s['name'])
     print('  template squad keys', {k: (v if k in ('placement','placement_v2','type','optimization_goal','bid_strategy','billing_event','pixel_id','targeting') and k!='targeting' else '.') for k, v in ts.items()})
-    sq = clean(ts); sq.setdefault('placement', None); sq['campaign_id'] = cid; sq['name'] = s['name'] + ' sq'; sq['bid_micro'] = s['bid_micro']
+    sq = clean(ts); sq.pop('placement', None); sq['placement_v2'] = {'config': 'AUTOMATIC'}; [sq.pop(k, None) for k in ('targeting_reach_status','creation_state','delivery_properties_version','auto_bid','target_bid')]; sq['campaign_id'] = cid; sq['name'] = s['name'] + ' sq'; sq['bid_micro'] = s['bid_micro']
     sq['daily_budget_micro'] = s['daily_budget_micro']; sq['status'] = s.get('status', 'ACTIVE')
     c, j = call('POST', f"{B}/campaigns/{cid}/adsquads", {'adsquads': [sq]})
     if c != 200 or j['adsquads'][0].get('sub_request_status') != 'SUCCESS': print('SQUAD FAIL', c, json.dumps(j)[:1200]); continue
