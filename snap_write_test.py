@@ -1,0 +1,26 @@
+"""Harmless Snap write test: re-save an already PAUSED campaign as PAUSED (no real change). Prints no secrets."""
+import os, json, urllib.request, urllib.parse, urllib.error
+A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
+CID = '5556fa8f-db01-4f7f-b9f8-8b1073eb4c2b'
+r = json.load(urllib.request.urlopen(urllib.request.Request('https://accounts.snapchat.com/login/oauth2/access_token',
+    urllib.parse.urlencode({'grant_type': 'refresh_token', 'client_id': os.environ['SNAP_CLIENT_ID'],
+    'client_secret': os.environ['SNAP_CLIENT_SECRET'], 'refresh_token': os.environ['SNAP_REFRESH_TOKEN']}).encode()), timeout=30))
+tok = r['access_token']
+print('token ok; scope =', r.get('scope'))
+H = {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}
+def call(m, url, body=None):
+    req = urllib.request.Request(url, method=m, headers=H, data=json.dumps(body).encode() if body is not None else None)
+    try:
+        return 200, json.load(urllib.request.urlopen(req, timeout=60))
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()[:1500]
+c, j = call('GET', f'https://adsapi.snapchat.com/v1/campaigns/{CID}')
+print('GET', c)
+camp = j['campaigns'][0]['campaign']
+print('before: status =', camp['status'], 'name =', camp['name'])
+assert camp['status'] == 'PAUSED', 'refusing to test on a non-paused campaign'
+c, j = call('PUT', f'https://adsapi.snapchat.com/v1/adaccounts/{A}/campaigns', {'campaigns': [camp]})
+print('PUT', c)
+print(json.dumps(j)[:800] if c == 200 else j)
+c, j = call('GET', f'https://adsapi.snapchat.com/v1/campaigns/{CID}')
+print('after: status =', j['campaigns'][0]['campaign']['status'])

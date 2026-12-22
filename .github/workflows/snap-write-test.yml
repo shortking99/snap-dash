@@ -1,0 +1,15 @@
+name: snap-write-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 snap_write_test.py
+        env:
+          SNAP_CLIENT_ID: ${{ secrets.SNAP_CLIENT_ID }}
+          SNAP_CLIENT_SECRET: ${{ secrets.SNAP_CLIENT_SECRET }}
+          SNAP_REFRESH_TOKEN: ${{ secrets.SNAP_REFRESH_TOKEN }}
