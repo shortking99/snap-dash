@@ -2,9 +2,14 @@
 import os, json, urllib.request, urllib.parse, urllib.error
 A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
 CID = '5556fa8f-db01-4f7f-b9f8-8b1073eb4c2b'
-r = json.load(urllib.request.urlopen(urllib.request.Request('https://accounts.snapchat.com/login/oauth2/access_token',
-    urllib.parse.urlencode({'grant_type': 'refresh_token', 'client_id': os.environ['SNAP_CLIENT_ID'],
-    'client_secret': os.environ['SNAP_CLIENT_SECRET'], 'refresh_token': os.environ['SNAP_REFRESH_TOKEN']}).encode()), timeout=30))
+for k in ('SNAP_CLIENT_ID', 'SNAP_CLIENT_SECRET', 'SNAP_REFRESH_TOKEN'):
+    print(k, 'set' if os.environ.get(k) else 'EMPTY', len(os.environ.get(k, '')))
+try:
+    r = json.load(urllib.request.urlopen(urllib.request.Request('https://accounts.snapchat.com/login/oauth2/access_token',
+        urllib.parse.urlencode({'grant_type': 'refresh_token', 'client_id': os.environ.get('SNAP_CLIENT_ID', ''),
+        'client_secret': os.environ.get('SNAP_CLIENT_SECRET', ''), 'refresh_token': os.environ.get('SNAP_REFRESH_TOKEN', '')}).encode()), timeout=30))
+except urllib.error.HTTPError as e:
+    print('TOKEN HTTP', e.code, e.read().decode()[:400]); raise SystemExit(1)
 tok = r['access_token']
 print('token ok; scope =', r.get('scope'))
 H = {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}
