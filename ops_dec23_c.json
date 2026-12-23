@@ -1,0 +1,4 @@
+[{"type":"campaign","id":"1f732a1b-0dfa-3042-a1d8-c943f4708c68","status":"ACTIVE"},
+ {"type":"campaign","id":"6e751679-67b1-3d0f-89be-b9f6e772e5ba","status":"ACTIVE"},
+ {"type":"squad","id":"d73d8a12-a0af-3582-baeb-6e393dc3ec9d","delta_micro":450000,"expect_old":3800000},
+ {"type":"squad","id":"34d3609a-7f56-305b-b64c-8761c6244645","delta_micro":450000,"expect_old":3800000}]
