@@ -1,0 +1,308 @@
+[
+{
+"type": "squad",
+"id": "08033d52-e94f-414b-b259-bdbc5ea6c3df",
+"delta_micro": -500000,
+"expect_old": 4000000,
+"budget_micro": 45000000
+},
+{
+"type": "squad",
+"id": "97eb0070-cc48-3b0c-948f-82fac5397ce9",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "bc8d2790-221f-441e-ad4d-a9ae3c272556",
+"delta_micro": -500000,
+"expect_old": 4000000,
+"budget_micro": 45000000
+},
+{
+"type": "squad",
+"id": "1b27d704-4bd8-44fd-b1c1-b13a9fac0158",
+"delta_micro": -300000,
+"expect_old": 3800000,
+"budget_micro": 45000000
+},
+{
+"type": "squad",
+"id": "00978426-2f9c-4b20-b594-0c38bb9600f0",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "0879471f-f55c-4e3e-bcc6-b965df540416",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "0927b734-988c-4857-939f-22412a049b6c",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "1580fc83-3a5f-407e-8fe9-53488d390442",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "168f7fce-2b87-42d8-a8eb-f9fadaa173a1",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "1a08e715-0c87-4609-8d1d-d0cb0a8b3571",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "1e9868d2-42e3-449d-823b-9f9ce30466de",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "2b6d6e99-15bd-4594-9cf0-3071e6f9a0e4",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "3212cadc-cd32-4e84-b85b-57a807acc277",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "32295b43-efbc-4c19-9fc0-14c88a9dc16c",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "3b6d7b3e-54f3-4da1-a7b3-5522c865ebb1",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "437059e1-8eb5-4ef9-9417-a5de2b7aed99",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "4739df9c-f4fe-4588-9573-c69fa765fe58",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "48abe66f-ef5b-469c-9672-104113c7a867",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "4bb6502f-025e-4c76-9243-27eba89b2eed",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "5259508e-cfd4-444e-bd69-04db7d93b599",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "535e83f2-d939-4d3e-99f9-011c6ced26aa",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "5b1d09ef-3c52-463f-92a1-14b11377b610",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "641f5417-3ab2-47d3-b72d-6e6b92a04809",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "642ccf76-678b-4157-bea0-5b027279cd64",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "656765ce-05eb-4570-ab78-8f42dca9cc12",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "6a62a832-1802-4ecc-94df-3681723ab750",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "76e0c0b4-bb0f-48d2-b8b4-1e0e7574d1e4",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "7806f651-17cc-4ab9-9843-d97fc8fe3c7d",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "781f91dd-6d7e-4b0e-b584-37ebfcd3009f",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "78eb76cd-08f6-43fa-9d9f-3286095c1944",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "7fdd5321-3caa-4cc4-b8b8-d7cbc47a13eb",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "871eeff7-7c8b-471e-845c-6baf6fff4eb4",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "98a5d67d-b096-47b7-9cff-b7ae27a045ae",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "9b6003dc-e60e-43a1-81f6-89f9dfd2c505",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "a1d0dd46-1d0f-44c5-9add-6d1821611be5",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "a486e41d-ca8f-481a-bcc1-3afc04162cc6",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "ac7da6b4-4f75-4412-b202-f0ebf3cc6140",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "afa11834-338a-48a4-8725-0f9f3bdfbfa7",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "b0e71181-9d40-41c9-8a02-44d23b89ebda",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "b48b57d5-9231-4495-ba44-249a18b9e2ea",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "b7bd6e63-68ec-4737-9ae8-25ceae29b815",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "b8ad859e-be75-419e-98e6-6f867724e7dc",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "bca1696d-3cfb-433c-8603-60e241589bb8",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "c413ad2a-e493-4a1a-97ea-c9f5fca41406",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "c5c85922-7265-40c9-8857-c10b43d1e138",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "c86c0512-3d33-4dfd-b335-601d25f4114e",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "c931f3fc-d7f7-477f-8d29-21eda2640afd",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "cd4cbf69-1604-42f5-a079-ddcdf6abd7bb",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "d345c81f-7dc0-4254-be15-456a78d39f76",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "e16b8598-cdd4-442b-bdfe-6e1197675e10",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "e4b56ee4-205b-432e-b4b8-b1c5b6765e32",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "e6b98502-a437-4509-9227-a98361095c55",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "ec13eb73-9b64-4f3d-a915-447e4a9e2a80",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "ec360d45-bfb9-4457-82cf-b96a4b54d0b2",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "f631f098-2563-481c-8432-3d900c5932d5",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "f9ae70af-8cb8-4a34-b5d3-2d2bede131ac",
+"status": "PAUSED"
+},
+{
+"type": "squad",
+"id": "ff04efd3-c094-4d60-be61-28f34b57102c",
+"status": "PAUSED"
+},
+{
+"type": "campaign",
+"id": "ac8dde34-7375-4f7b-95a7-618575b29e5e",
+"status": "ACTIVE"
+},
+{
+"type": "campaign",
+"id": "7c516caf-3b74-437c-85ad-4904e879a0aa",
+"status": "ACTIVE"
+},
+{
+"type": "campaign",
+"id": "e3e99b50-4502-45f3-aab9-66602899addc",
+"status": "ACTIVE"
+}
+]
