@@ -1,0 +1,4 @@
+[{"type":"campaign","id":"91a7eea2-20d2-3ccb-b384-c348fab78c29","status":"PAUSED"},
+ {"type":"campaign","id":"c9ee5457-d816-4acb-b35a-437a2717ec50","status":"PAUSED"},
+ {"type":"campaign","id":"447be1d9-161e-40a7-90b5-fda96048f041","status":"PAUSED"},
+ {"type":"squad","id":"067b6d41-ca81-38e3-8e04-746dcfefdb34","delta_micro":-500000,"expect_old":3800000,"budget_micro":60000000}]
