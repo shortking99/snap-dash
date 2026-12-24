@@ -1,0 +1,132 @@
+[
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "name": "vid test - doulab - target - SA030103BJN599 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 14000000,
+  "ads": [
+   [
+    "doulab 1 - CLD",
+    "f2685384-3e5c-4832-b6d7-bfbe35ad493e"
+   ],
+   [
+    "doulab 2 - CLD",
+    "a0f9089c-6c0f-4cc7-97f3-cbc6848289f6"
+   ],
+   [
+    "doulab 3 - CLD",
+    "2acf7d10-8017-454b-bdb4-5ff584995a6d"
+   ],
+   [
+    "doulab 4 - CLD",
+    "52b984ae-e931-49a2-a71d-fb34d561e32e"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "c04710bf-ea2d-445d-88e0-8307877f822b",
+  "template_squad": "0e8ef97a-e53f-42e3-afaa-330bcc0c23c5",
+  "template_ad": "ac681524-e194-47e7-985c-09a2fa5602be",
+  "name": "vid test - shelf - target - SA030104CSNEW0099 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 14000000,
+  "ads": [
+   [
+    "shelf 1 - CLD",
+    "3b08acf3-545f-4a2a-8d9c-40572fdebec4"
+   ],
+   [
+    "shelf 2 - CLD",
+    "a86b46bd-f2cd-459d-9b8f-cd431aac3ee7"
+   ],
+   [
+    "shelf 3 - CLD",
+    "839b11ab-1669-4bd1-b781-350193c0516d"
+   ],
+   [
+    "shelf 4 - CLD",
+    "b41b10ae-cbfb-420a-a7ca-d191bff24f78"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "9202f283-0ff0-4444-bded-790bf3c4335c",
+  "template_squad": "91f4c01a-777b-4c20-8d60-d43438c72eda",
+  "template_ad": "9e468ffc-d7d4-43c0-9313-fac03c458fb5",
+  "name": "vid test - rocket - target - SA050402SZ0099 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 14000000,
+  "ads": [
+   [
+    "rocket 1 - CLD",
+    "f3ef46c5-ac74-46d4-a110-7e1fe74444f4"
+   ],
+   [
+    "rocket 2 - CLD",
+    "f9b93a4e-edb3-4166-af96-86653fe3a4af"
+   ],
+   [
+    "rocket 3 - CLD",
+    "a05d1dca-a91f-4123-95e5-c05ff76f4860"
+   ],
+   [
+    "rocket 4 - CLD",
+    "21cf6a03-a7d6-47d2-bd57-51c72f4c43ef"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "cb393668-9a22-42cd-9607-de38226cc1f3",
+  "template_squad": "0d6aa5db-b61a-4c6f-ad92-f846bc428cc9",
+  "template_ad": "04405274-ca18-4f7e-a3b0-e12770c320ac",
+  "name": "vid test - quran - target - SA030106GKY399 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 14000000,
+  "ads": [
+   [
+    "quran 1 - CLD",
+    "94e4fb9e-452c-481a-9ce1-03d84146f4a1"
+   ],
+   [
+    "quran 2 - CLD",
+    "2df4a0cb-3c50-4184-8d1b-e7c9f545c42f"
+   ],
+   [
+    "quran 3 - CLD",
+    "6f8f58c1-43ba-4a96-a0dd-db194b81c4d9"
+   ],
+   [
+    "quran 4 - CLD",
+    "f96cef29-9927-4a44-985e-4989184d0fb8"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "91521396-008e-405a-9d90-7b1327bf05f3",
+  "template_squad": "51d0e697-b69e-42ba-b60d-88a84eaf14f3",
+  "template_ad": "3e7aaa5e-a4c5-43a6-ada8-428321670c9e",
+  "name": "vid test - steam - target - SA030107TAG799 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 14000000,
+  "ads": [
+   [
+    "steam 1 - CLD",
+    "2ff08f23-4fd9-4e91-9ea0-80b5890bc8df"
+   ],
+   [
+    "steam 2 - CLD",
+    "e6f319ae-1986-417e-ae82-69747d80de30"
+   ],
+   [
+    "steam 3 - CLD",
+    "6cbd817b-fe8d-46b4-b25f-cd86479cb311"
+   ],
+   [
+    "steam 4 - CLD",
+    "6ed6cc51-58fb-4d25-b4f1-bfb8443ce3a5"
+   ]
+  ]
+ }
+]
