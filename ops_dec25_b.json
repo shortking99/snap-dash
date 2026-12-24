@@ -1,0 +1,9 @@
+[{"type":"squad","id":"08033d52-e94f-414b-b259-bdbc5ea6c3df","delta_micro":0,"expect_old":3850000,"budget_micro":80000000},
+ {"type":"squad","id":"97e952a5-8d50-3eda-b6fc-dbf1ad311b77","delta_micro":0,"expect_old":5000000,"budget_micro":80000000},
+ {"type":"squad","id":"2dd6182c-1f60-4ab2-a962-a2558032b585","delta_micro":0,"expect_old":3850000,"budget_micro":60000000},
+ {"type":"squad","id":"52b4a062-4a9f-3099-91e6-fd91d4709aec","delta_micro":-500000,"expect_old":3850000,"budget_micro":40000000},
+ {"type":"squad","id":"0cf3d91a-b39e-4636-97de-700da3408abf","delta_micro":0,"expect_old":3850000,"budget_micro":60000000},
+ {"type":"squad","id":"bc8d2790-221f-441e-ad4d-a9ae3c272556","delta_micro":-500000,"expect_old":3850000},
+ {"type":"squad","id":"386633b0-699b-407c-a618-e67f6f77505d","delta_micro":0,"expect_old":3350000,"budget_micro":60000000},
+ {"type":"squad","id":"93fda07e-d053-4c26-ba33-88ea002a9865","delta_micro":0,"expect_old":3350000,"budget_micro":60000000},
+ {"type":"squad","id":"b333c567-b7f5-49de-b775-01ed37ce0e31","delta_micro":-500000,"expect_old":3850000,"budget_micro":60000000}]
