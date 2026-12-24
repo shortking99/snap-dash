@@ -12,6 +12,10 @@ RT = os.environ.get('SNAP_REFRESH_TOKEN') or unseal(open('token.enc').read(), os
 r = json.load(urllib.request.urlopen(urllib.request.Request('https://accounts.snapchat.com/login/oauth2/access_token',
     urllib.parse.urlencode({'grant_type': 'refresh_token', 'client_id': CID, 'client_secret': os.environ['SNAP_CLIENT_SECRET'], 'refresh_token': RT}).encode()), timeout=30))
 H = {'Authorization': 'Bearer ' + r['access_token'], 'Content-Type': 'application/json'}
+def call(m, url, body=None):
+    req = urllib.request.Request(url, method=m, headers=H, data=json.dumps(body).encode() if body is not None else None)
+    try: return 200, json.load(urllib.request.urlopen(req, timeout=60))
+    except urllib.error.HTTPError as e: return e.code, e.read().decode()[:1200]
 B = 'https://adsapi.snapchat.com/v1'
 DROP = {'id','created_at','updated_at','delivery_status','delivery_status_details','effective_status','review_status','review_status_details'}
 for s in json.load(open(sys.argv[1])):
@@ -28,4 +32,3 @@ for s in json.load(open(sys.argv[1])):
         o['status'] = 'PAUSED'; [o.pop(k, None) for k in DROP - {'id'}]
         c, j = call('PUT', f"{B}/adsquads/{s['squad']}/ads", {'ads': [o]})
         print('PAUSE', o['id'][:8], c, j['ads'][0]['sub_request_status'] if c == 200 else j)
-c, j = call('GET', f"{B}/adsquads/{json.load(open(sys.argv[1]))[0]['squad']}/ads")
