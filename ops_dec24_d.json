@@ -1,0 +1,6 @@
+[{"type":"squad","id":"34d3609a-7f56-305b-b64c-8761c6244645","delta_micro":500000,"expect_old":4250000},
+ {"type":"squad","id":"421e879c-ef3f-345e-b1b1-3427e6abc183","delta_micro":250000,"expect_old":3850000},
+ {"type":"squad","id":"426c7447-2db0-48cb-a6b4-7d4d99cbce0d","delta_micro":500000,"expect_old":6000000,"budget_micro":80000000},
+ {"type":"squad","id":"f5406cef-dcfd-3893-a4d1-11340bb4e1e3","delta_micro":500000,"expect_old":5500000,"budget_micro":80000000},
+ {"type":"campaign","id":"7c516caf-3b74-437c-85ad-4904e879a0aa","status":"PAUSED"},
+ {"type":"campaign","id":"91521396-008e-405a-9d90-7b1327bf05f3","status":"PAUSED"}]
