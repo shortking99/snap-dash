@@ -1,0 +1,106 @@
+[
+ {
+  "template_campaign": "9202f283-0ff0-4444-bded-790bf3c4335c",
+  "template_squad": "91f4c01a-777b-4c20-8d60-d43438c72eda",
+  "template_ad": "9e468ffc-d7d4-43c0-9313-fac03c458fb5",
+  "name": "high bd - saroukh2 - target - SA050402SZ0099 - CLD",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "saroukh af2b - CLD",
+    "af2bdf83-428e-4f29-8a54-1153b0703ead"
+   ],
+   [
+    "saroukh 253e - CLD",
+    "253ef2a9-576f-4822-ad86-3f3834024503"
+   ],
+   [
+    "saroukh 34db - CLD",
+    "34db2298-a4d5-4ba7-abb7-0738a2f05d1f"
+   ],
+   [
+    "saroukh a9e6 - CLD",
+    "a9e6c1b2-25a9-4428-aef9-7fb41c76007f"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "c04710bf-ea2d-445d-88e0-8307877f822b",
+  "template_squad": "0e8ef97a-e53f-42e3-afaa-330bcc0c23c5",
+  "template_ad": "ac681524-e194-47e7-985c-09a2fa5602be",
+  "name": "high bd - bathroom2 - target - SA030104CSNEW0099 - CLD",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "bath 121b - CLD",
+    "121b0e26-6592-4f55-a11b-20d4c5b2ad1d"
+   ],
+   [
+    "bath 5ec0 - CLD",
+    "5ec0a047-7556-40d6-a456-35e81873f97d"
+   ],
+   [
+    "bath b96c - CLD",
+    "b96c1058-250f-4b93-8f29-780c360f73d3"
+   ],
+   [
+    "bath f244 - CLD",
+    "f244deeb-be30-4b72-859a-03061b2061ae"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "c2177464-525a-46d6-bddc-03c6bcc63e12",
+  "template_squad": "02965d52-574d-4a89-a340-57cd1c06d04d",
+  "template_ad": "9bd5566c-a4cc-40f5-99bd-2154114514a5",
+  "name": "high bd - table2 - target - SA05100130099 - CLD",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "table 326b - CLD",
+    "326b11e4-c44e-4325-bef5-c6f485bb3a0c"
+   ],
+   [
+    "table f437 - CLD",
+    "f4378500-7e10-4462-ba56-ea21fefd560d"
+   ],
+   [
+    "table b24c - CLD",
+    "b24c1d0c-b141-4926-bab8-c2d97d6a5c54"
+   ],
+   [
+    "table 2f85 - CLD",
+    "2f85e4b0-e952-4bc1-ae4c-ff3db358f249"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "cb393668-9a22-42cd-9607-de38226cc1f3",
+  "template_squad": "0d6aa5db-b61a-4c6f-ad92-f846bc428cc9",
+  "template_ad": "04405274-ca18-4f7e-a3b0-e12770c320ac",
+  "name": "high bd - speaker2 - target - SA030106GKY399 - CLD",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "speaker 71f4 - CLD",
+    "71f405ba-5606-43b7-94c8-74cdb70a9d90"
+   ],
+   [
+    "speaker a948 - CLD",
+    "a9485227-d437-427e-b94a-b3129b052de0"
+   ],
+   [
+    "speaker 67d8 - CLD",
+    "67d840dd-3439-4586-b795-7603ebc8f140"
+   ],
+   [
+    "speaker 6c2d - CLD",
+    "6c2d7abc-c6b1-4380-a1d3-dba3a752398e"
+   ]
+  ]
+ }
+]
