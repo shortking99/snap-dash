@@ -1,0 +1,4 @@
+[{"type":"campaign","id":"51bfb417-dd37-3b77-8095-3d876b5cc988","status":"PAUSED"},
+ {"type":"campaign","id":"ac8dde34-7375-4f7b-95a7-618575b29e5e","status":"PAUSED"},
+ {"type":"squad","id":"5ac70c51-be79-3f66-861f-8d80d38226d3","delta_micro":-500000,"expect_old":5000000},
+ {"type":"squad","id":"f5406cef-dcfd-3893-a4d1-11340bb4e1e3","delta_micro":500000,"expect_old":6000000}]
