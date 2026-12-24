@@ -27,10 +27,11 @@ A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
 med = [m['media'] for m in pages(f'/v1/adaccounts/{A}/media?limit=1000', 'media')]
 med.sort(key=lambda m: m.get('created_at',''), reverse=True)
 print('media total', len(med))
-for m in med[:40]:
+for m in med[:0]:
     print('MEDIA', m['id'], m.get('created_at','')[:19], m.get('type'), m.get('media_status'), repr(m.get('name')), m.get('duration_in_ms'))
 ops = json.load(open(sys.argv[1]))
 for ad in ops.get('template_ads', []):
     a = get(f'{B}/v1/ads/{ad}')['ads'][0]['ad']
     cr = get(f"{B}/v1/creatives/{a['creative_id']}")
-    print('TEMPLATE_CREATIVE', json.dumps(cr)[:2500])
+    c0 = cr['creatives'][0]['creative']
+    print('TC', ad[:8], a['name'], '|', c0['headline'], '|', c0['brand_name'], c0['call_to_action'], c0['top_snap_media_id'], c0['web_view_properties']['url'])
