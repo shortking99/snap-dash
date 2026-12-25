@@ -59,7 +59,7 @@ for cr in srcc:
         import subprocess, tempfile
         d = tempfile.mkdtemp(); open(d + '/in.mp4', 'wb').write(data)
         for crf in ('23', '26', '29'):
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', d + '/in.mp4', '-c:v', 'libx264', '-crf', crf, '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', d + '/out.mp4'], check=True)
+            subprocess.run([__import__('imageio_ffmpeg').get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', d + '/in.mp4', '-c:v', 'libx264', '-crf', crf, '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', d + '/out.mp4'], check=True)
             data = open(d + '/out.mp4', 'rb').read(); print('  recompressed crf', crf, len(data))
             if len(data) < 30_000_000: break
     c, r = upload(mid, mname, data)

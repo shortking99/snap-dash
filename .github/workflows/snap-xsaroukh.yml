@@ -13,7 +13,7 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q cryptography
+      - run: pip install -q cryptography imageio-ffmpeg
       - run: python3 -u snap_xsaroukh.py "$OPS"
         env:
           OPS: ${{ inputs.ops }}
