@@ -24,36 +24,31 @@ def pages(path, key):
         j = get(url); out += j.get(key, []); url = j.get('paging', {}).get('next_link')
     return out
 A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
-P = {'saroukh': r'saroukh|srkh|SA050402', 'bathroom': r'bath|SA030104CSNEW', 'table': r'table|SA05100130', 'speaker': r'speaker|spk|SA030106|SA030102'}
 camps = [c['campaign'] for c in pages(f'/v1/adaccounts/{A}/campaigns?limit=1000', 'campaigns')]
-print('campaigns', len(camps))
-ad2 = {}  # ad id -> (product, creative, campaign name)
+q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'ad', 'fields': 'spend,conversion_purchases', 'start_time': '2026-12-25T00:00:00.000+03:00', 'end_time': '2026-12-26T00:00:00.000+03:00'})
+rows = get(f'{B}/v1/adaccounts/{A}/stats?{q}')['total_stats'][0]['total_stat']['breakdown_stats']['ad']
+st = {x['id']: (x['stats'].get('spend', 0) / 1e6, x['stats'].get('conversion_purchases', 0)) for x in rows}
+want = {i for i, (s, o) in st.items() if o >= 1 and s / o < 5}
+print('winners', len(want))
+cc = {}
 for c in camps:
-    for p, rx in P.items():
-        if re.search(rx, c['name'], re.I) and not re.search('chaffat|MUO', c['name'], re.I):
-            for a in pages(f"/v1/campaigns/{c['id']}/ads?limit=1000", 'ads'):
-                a = a['ad']; ad2[a['id']] = (p, a['creative_id'], c['name'])
-            break
-print('ads mapped', len(ad2))
-tot = collections.defaultdict(lambda: [0.0, 0, set()]); rec = collections.defaultdict(lambda: [0.0, 0])
-d = datetime.date(2026, 1, 1); end = datetime.date(2026, 12, 25)
-while d < end:
-    e = min(d + datetime.timedelta(days=28), end)
-    q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'ad', 'fields': 'spend,conversion_purchases', 'start_time': f'{d}T00:00:00.000+03:00', 'end_time': f'{e}T00:00:00.000+03:00'})
-    j = get(f'{B}/v1/adaccounts/{A}/stats?{q}')
-    try: rows = j['total_stats'][0]['total_stat']['breakdown_stats']['ad']
-    except Exception: rows = []
-    n = 0
-    for x in rows:
-        if x['id'] in ad2:
-            s = x['stats'].get('spend', 0) / 1e6; pu = x['stats'].get('conversion_purchases', 0); p, cr, cn = ad2[x['id']]
-            t = tot[(p, cr)]; t[0] += s; t[1] += pu; t[2].add(cn[:25]); n += 1
-            if e >= datetime.date(2026, 11, 25): rr = rec[(p, cr)]; rr[0] += s; rr[1] += pu
-    print('window', d, e, 'rows', len(rows), 'matched', n)
-    d = e
-for p in P:
-    print('==', p)
-    for (pp, cr), t in sorted(tot.items(), key=lambda kv: -kv[1][0]):
-        if pp == p and t[0] >= 2:
-            rr = rec.get((pp, cr), [0, 0])
-            print(f"  {cr} all ${t[0]:.0f} {t[1]}ord cpa {t[0]/t[1]:.2f}" if t[1] else f"  {cr} all ${t[0]:.0f} 0ord", f"| 30d ${rr[0]:.0f} {rr[1]}ord", f"| camps {len(t[2])}")
+    if not any(True for _ in [0]): pass
+for c in camps:
+    cs = [i for i in want]
+    break
+# map ads only for campaigns with spend today
+import re
+spent_c = set()
+q2 = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'campaign', 'fields': 'spend', 'start_time': '2026-12-25T00:00:00.000+03:00', 'end_time': '2026-12-26T00:00:00.000+03:00'})
+for x in get(f'{B}/v1/adaccounts/{A}/stats?{q2}')['total_stats'][0]['total_stat']['breakdown_stats']['campaign']:
+    if x['stats'].get('spend', 0) > 0: spent_c.add(x['id'])
+for c in camps:
+    if c['id'] not in spent_c: continue
+    for a in pages(f"/v1/campaigns/{c['id']}/ads?limit=1000", 'ads'):
+        a = a['ad']
+        if a['id'] in want:
+            cr = get(f"{B}/v1/creatives/{a['creative_id']}")
+            try: crn = cr['creatives'][0]['creative']; nm = crn.get('name'); mid = crn.get('top_snap_media_id')
+            except Exception: nm = mid = None
+            s, o = st[a['id']]
+            print('AD', a['id'][:8], '|', c['name'][:45], '|', a['name'][:40], '| creative', a['creative_id'][:8], nm, mid, f'| ${s:.2f} {o}ord cpa {s/o:.2f}')
