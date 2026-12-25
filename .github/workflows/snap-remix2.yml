@@ -1,0 +1,23 @@
+name: snap-remix2
+on:
+  workflow_dispatch:
+    inputs:
+      ops:
+        description: 'ops json file in repo'
+        required: true
+permissions:
+  contents: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q cryptography
+      - run: python3 snap_remix2.py "$OPS"
+        env:
+          OPS: ${{ inputs.ops }}
+          SNAP_CLIENT_ID: ${{ secrets.SNAP_CLIENT_ID }}
+          SNAP_CLIENT_SECRET: ${{ secrets.SNAP_CLIENT_SECRET }}
+          SNAP_REFRESH_TOKEN: ${{ secrets.SNAP_REFRESH_TOKEN }}
+          DASH_KEY: ${{ secrets.DASH_KEY }}

@@ -1,0 +1,78 @@
+[
+ {
+  "product": "steam",
+  "template_campaign": "43d15693-3dd6-4e65-aae1-209bd229cc69",
+  "template_squad": "4f6437b6-13e4-477d-b552-c9a7018c12ab",
+  "template_ad": "8100b97f-6e15-4ac3-807b-189736e55799",
+  "name": "remix 2 - steam - target - SA030107TAG799 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "videos": [
+   [
+    "steam3_hookA",
+    "souqlak_steam3_hookA.mp4"
+   ],
+   [
+    "steam3_hookB",
+    "souqlak_steam3_hookB.mp4"
+   ]
+  ]
+ },
+ {
+  "product": "doulab",
+  "template_campaign": "42701c57-6f5f-418b-9922-e439a70745df",
+  "template_squad": "27f4fb2f-c900-4ed0-845b-c3ad9760e0d1",
+  "template_ad": "1b5371c8-1cad-45aa-9fb4-1a46ffe3325f",
+  "name": "remix - doulab - target - SA030103BJN599 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "videos": [
+   [
+    "doulab3_hookA",
+    "souqlak_doulab3_hookA.mp4"
+   ],
+   [
+    "doulab3_hookB",
+    "souqlak_doulab3_hookB.mp4"
+   ]
+  ]
+ },
+ {
+  "product": "oil",
+  "template_campaign": "6e3de095-3889-43b7-a2a5-22fe8f79af4c",
+  "template_squad": "aa7e3d8e-310d-4164-84ed-470a464bb404",
+  "template_ad": "16f354d7-46b8-4888-a433-0809f461fb87",
+  "name": "remix - oil - target - SA040501FPTO0099 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "videos": [
+   [
+    "oil4_hookA",
+    "souqlak_oil4_hookA.mp4"
+   ],
+   [
+    "oil4_hookB",
+    "souqlak_oil4_hookB.mp4"
+   ]
+  ]
+ },
+ {
+  "product": "layer",
+  "template_campaign": "7e3967c6-1c7c-41de-bdb4-60cbf981dd86",
+  "template_squad": "b75291c7-9366-4850-a66c-6c1c6629c2f0",
+  "template_ad": "5edf7e82-be2b-4f3b-aad9-3330b13ea30b",
+  "name": "remix - layer - target - layer - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "videos": [
+   [
+    "layer4_hookA",
+    "souqlak_layer4_hookA.mp4"
+   ],
+   [
+    "layer4_hookB",
+    "souqlak_layer4_hookB.mp4"
+   ]
+  ]
+ }
+]
