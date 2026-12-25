@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q cryptography
-      - run: python3 snap_launch.py "$OPS"
+      - run: python3 snap_steamvids.py "$OPS"
         env:
           OPS: ${{ inputs.ops }}
           SNAP_CLIENT_ID: ${{ secrets.SNAP_CLIENT_ID }}
