@@ -1,0 +1,36 @@
+[
+ {
+  "template_campaign": "43d15693-3dd6-4e65-aae1-209bd229cc69",
+  "template_squad": "4f6437b6-13e4-477d-b552-c9a7018c12ab",
+  "template_ad": "8100b97f-6e15-4ac3-807b-189736e55799",
+  "name": "steam - new hooks - test - target - SA030107TAG799 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "videos": [
+   [
+    "steam4 hookA",
+    "souqlak_steam4_hookA.mp4"
+   ],
+   [
+    "steam4 hookB",
+    "souqlak_steam4_hookB.mp4"
+   ],
+   [
+    "steam4 hookC",
+    "souqlak_steam4_hookC.mp4"
+   ],
+   [
+    "steam4 voiceD",
+    "souqlak_steam4_voiceD.mp4"
+   ],
+   [
+    "steam1 hookA",
+    "souqlak_steam1_hookA.mp4"
+   ],
+   [
+    "steam1 hookB",
+    "souqlak_steam1_hookB.mp4"
+   ]
+  ]
+ }
+]
