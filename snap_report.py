@@ -20,6 +20,8 @@ def get(url):
     print('ERR', url[:120], err); return {}
 def pages(path, key):
     out = []; url = B + path
+    while url:
+        j = get(url); out += j.get(key, []); url = j.get('paging', {}).get('next_link')
 AC = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
 camps = {c['campaign']['id']: c['campaign'] for c in pages(f"/v1/adaccounts/{AC}/campaigns?limit=1000", 'campaigns')}
 for s in pages(f"/v1/adaccounts/{AC}/adsquads?limit=1000", 'adsquads'):
