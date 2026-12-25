@@ -62,7 +62,7 @@ def upload(mid, name, data):
     except Exception as e: return 0, repr(e)
 for t in T:
     print('=== ACCOUNT', t)
-    have = {m['media']['name']: m['media'] for m in pages(f'/v1/adaccounts/{t}/media?limit=1000', 'media')}
+    have = {m['media'].get('name'): m['media'] for m in pages(f'/v1/adaccounts/{t}/media?limit=1000', 'media')}
     mids = []
     for (nm, data), cr in zip(vids, srcc):
         mname = 'workout ' + nm
@@ -77,12 +77,12 @@ for t in T:
             time.sleep(6)
         print('  status', st); mids.append(mid if st == 'READY' else None)
     if sum(1 for m in mids if m) < 4: print(' NOT ALL 4 MEDIA READY, skipping account', mids); continue
-    camp = clean(tc); camp['name'] = NAME; camp['status'] = 'ACTIVE'; camp['ad_account_id'] = t; camp.pop('start_time', None); camp.pop('end_time', None)
+    camp = clean(tc); camp['name'] = NAME; camp['status'] = 'ACTIVE'; camp['ad_account_id'] = t; camp.pop('end_time', None); camp['start_time'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time()+60))
     if not tc.get('daily_budget_micro'): camp.pop('daily_budget_micro', None)
     c, j = call('POST', f'{B}/v1/adaccounts/{t}/campaigns', {'campaigns': [camp]})
     try: cid = j['campaigns'][0]['campaign']['id']; print(' CAMPAIGN', cid)
     except Exception: print(' CAMPAIGN FAIL', c, json.dumps(j)[:900]); continue
-    sq = clean(ts); [sq.pop(k, None) for k in ('targeting_reach_status','creation_state','delivery_properties_version','auto_bid','target_bid','start_time','end_time','placement')]
+    sq = clean(ts); [sq.pop(k, None) for k in ('targeting_reach_status','creation_state','delivery_properties_version','auto_bid','target_bid','end_time','placement')]; sq['start_time'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time()+60))
     sq['campaign_id'] = cid; sq['name'] = NAME + ' sq'; sq['bid_strategy'] = 'TARGET_COST'; sq['bid_micro'] = 2000000; sq['daily_budget_micro'] = 20000000; sq['status'] = 'ACTIVE'
     c, j = call('POST', f'{B}/v1/campaigns/{cid}/adsquads', {'adsquads': [sq]})
     try: sid = j['adsquads'][0]['adsquad']['id']
