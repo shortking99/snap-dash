@@ -1,0 +1,38 @@
+[
+ {
+  "product": "oil v2",
+  "dir": "vids3",
+  "template_campaign": "6e3de095-3889-43b7-a2a5-22fe8f79af4c",
+  "template_squad": "aa7e3d8e-310d-4164-84ed-470a464bb404",
+  "template_ad": "16f354d7-46b8-4888-a433-0809f461fb87",
+  "name": "remix 2 - oil - target - SA040501FPTO0099 - CLD",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "videos": [
+   [
+    "oil4_v2_hookC",
+    "souqlak_oil4_v2_hookC.mp4"
+   ],
+   [
+    "oil4_v2_hookD",
+    "souqlak_oil4_v2_hookD.mp4"
+   ],
+   [
+    "oil4_v2_hookE",
+    "souqlak_oil4_v2_hookE.mp4"
+   ],
+   [
+    "oil4_v2_hookF",
+    "souqlak_oil4_v2_hookF.mp4"
+   ],
+   [
+    "oil4_v2_voice5",
+    "souqlak_oil4_v2_voice5.mp4"
+   ],
+   [
+    "oil4_v2_voice6",
+    "souqlak_oil4_v2_voice6.mp4"
+   ]
+  ]
+ }
+]
