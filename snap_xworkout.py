@@ -77,13 +77,12 @@ for t in T:
             time.sleep(6)
         print('  status', st); mids.append(mid if st == 'READY' else None)
     if sum(1 for m in mids if m) < 4: print(' NOT ALL 4 MEDIA READY, skipping account', mids); continue
+    EX = {'01745176-0a74-4176-8e6c-0be2933225a3':'a91699b9-806b-4b80-a705-88c761044d33','95dffd6e-536a-4afd-b319-a0db82b2d6fa':'e866016f-3407-46eb-8957-86110668cf13','03d4f114-df44-484e-b3b9-7c6e88d9f675':'df1c435c-6701-4cc2-bab7-96592fb786cf'}
     camp = clean(tc); camp['name'] = NAME; camp['status'] = 'ACTIVE'; camp['ad_account_id'] = t; camp.pop('end_time', None); camp['start_time'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time()+60))
     if not tc.get('daily_budget_micro'): camp.pop('daily_budget_micro', None)
-    c, j = call('POST', f'{B}/v1/adaccounts/{t}/campaigns', {'campaigns': [camp]})
-    try: cid = j['campaigns'][0]['campaign']['id']; print(' CAMPAIGN', cid)
-    except Exception: print(' CAMPAIGN FAIL', c, json.dumps(j)[:900]); continue
+    cid = EX[t]; print(' CAMPAIGN reuse', cid)
     sq = clean(ts); [sq.pop(k, None) for k in ('targeting_reach_status','creation_state','delivery_properties_version','auto_bid','target_bid','end_time','placement')]; sq['start_time'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time()+60))
-    sq['campaign_id'] = cid; sq['name'] = NAME + ' sq'; sq['bid_strategy'] = 'TARGET_COST'; sq['bid_micro'] = 2000000; sq['daily_budget_micro'] = 20000000; sq['status'] = 'ACTIVE'
+    sq['targeting'] = dict(sq['targeting']); sq['targeting'].pop('segments', None); sq['campaign_id'] = cid; sq['name'] = NAME + ' sq'; sq['bid_strategy'] = 'TARGET_COST'; sq['bid_micro'] = 2000000; sq['daily_budget_micro'] = 20000000; sq['status'] = 'ACTIVE'
     c, j = call('POST', f'{B}/v1/campaigns/{cid}/adsquads', {'adsquads': [sq]})
     try: sid = j['adsquads'][0]['adsquad']['id']
     except Exception:
