@@ -23,32 +23,20 @@ def pages(path, key):
     while url:
         j = get(url); out += j.get(key, []); url = j.get('paging', {}).get('next_link')
     return out
-A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
-camps = [c['campaign'] for c in pages(f'/v1/adaccounts/{A}/campaigns?limit=1000', 'campaigns')]
-q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'ad', 'fields': 'spend,conversion_purchases', 'start_time': '2026-12-25T00:00:00.000+03:00', 'end_time': '2026-12-26T00:00:00.000+03:00'})
-rows = get(f'{B}/v1/adaccounts/{A}/stats?{q}')['total_stats'][0]['total_stat']['breakdown_stats']['ad']
-st = {x['id']: (x['stats'].get('spend', 0) / 1e6, x['stats'].get('conversion_purchases', 0)) for x in rows}
-want = {i for i, (s, o) in st.items() if o >= 1 and s / o < 5}
-print('winners', len(want))
-cc = {}
-for c in camps:
-    if not any(True for _ in [0]): pass
-for c in camps:
-    cs = [i for i in want]
-    break
-# map ads only for campaigns with spend today
+
 import re
-spent_c = set()
-q2 = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'campaign', 'fields': 'spend', 'start_time': '2026-12-25T00:00:00.000+03:00', 'end_time': '2026-12-26T00:00:00.000+03:00'})
-for x in get(f'{B}/v1/adaccounts/{A}/stats?{q2}')['total_stats'][0]['total_stat']['breakdown_stats']['campaign']:
-    if x['stats'].get('spend', 0) > 0: spent_c.add(x['id'])
-for c in camps:
-    if c['id'] not in spent_c: continue
-    for a in pages(f"/v1/campaigns/{c['id']}/ads?limit=1000", 'ads'):
-        a = a['ad']
-        if a['id'] in want:
-            cr = get(f"{B}/v1/creatives/{a['creative_id']}")
-            try: crn = cr['creatives'][0]['creative']; nm = crn.get('name'); mid = crn.get('top_snap_media_id')
-            except Exception: nm = mid = None
-            s, o = st[a['id']]
-            print('AD', a['id'][:8], '|', c['name'][:45], '|', a['name'][:40], '| creative', a['creative_id'][:8], nm, mid, f'| ${s:.2f} {o}ord cpa {s/o:.2f}')
+def info(A, names):
+    camps = [c['campaign'] for c in pages(f'/v1/adaccounts/{A}/campaigns?limit=1000', 'campaigns')]
+    q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'ad', 'fields': 'spend,conversion_purchases', 'start_time': '2026-12-24T00:00:00.000+03:00', 'end_time': '2026-12-26T00:00:00.000+03:00'})
+    try: rows = get(f'{B}/v1/adaccounts/{A}/stats?{q}')['total_stats'][0]['total_stat']['breakdown_stats']['ad']
+    except Exception: rows = []
+    st = {x['id']: (x['stats'].get('spend', 0) / 1e6, x['stats'].get('conversion_purchases', 0)) for x in rows}
+    for c in camps:
+        if c['status'] != 'ACTIVE' and A.startswith('b8187878'): continue
+        for a in pages(f"/v1/campaigns/{c['id']}/ads?limit=1000", 'ads'):
+            a = a['ad']
+            if re.search(names, a['name']) and (c['status'] == 'ACTIVE' or A[:8] != 'b8187878'):
+                cr = get(f"{B}/v1/creatives/{a['creative_id']}")['creatives'][0]['creative']
+                print('AD', A[:8], c['name'][:40], '|', a['name'], '| camp', c['id'], '| creative', a['creative_id'], '| media', cr.get('top_snap_media_id'), st.get(a['id']))
+info('b8187878-54b5-4c21-aedd-c01bab6e6faa', r'^(steam [134] - CLD|doulab 3 - CLD|oil 4 test 2 - CLD|layer 4 test 2 - CLD)$')
+info('03d4f114-df44-484e-b3b9-7c6e88d9f675', r'.')
