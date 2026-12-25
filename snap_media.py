@@ -35,3 +35,7 @@ for ad in ops.get('template_ads', []):
     cr = get(f"{B}/v1/creatives/{a['creative_id']}")
     c0 = cr['creatives'][0]['creative']
     print('TC', ad[:8], a['name'], '|', c0['headline'], '|', c0['brand_name'], c0['call_to_action'], c0['top_snap_media_id'], c0['web_view_properties']['url'])
+for cid in ops.get('campaigns', []):
+    for a in pages(f'/v1/campaigns/{cid}/ads', 'ads'):
+        a = a['ad']; c0 = get(f"{B}/v1/creatives/{a['creative_id']}")['creatives'][0]['creative']
+        print('LIVE', cid[:8], a['name'], a['status'], '|', c0['headline'], '|', c0['web_view_properties']['url'])
