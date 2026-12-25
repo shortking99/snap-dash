@@ -20,12 +20,11 @@ def get(url):
     print('ERR', url[:120], err); return {}
 def pages(path, key):
     out = []; url = B + path
-    while url:
-        j = get(url); out += j.get(key, []); url = j.get('paging', {}).get('next_link')
-    return out
-
-for cid in ['43d15693-3dd6-4e65-aae1-209bd229cc69','42701c57-6f5f-418b-9922-e439a70745df','6e3de095-3889-43b7-a2a5-22fe8f79af4c','7e3967c6-1c7c-41de-bdb4-60cbf981dd86','df1c435c-6701-4cc2-bab7-96592fb786cf']:
-    for a in pages(f"/v1/campaigns/{cid}/ads?limit=1000", 'ads'):
-        a = a['ad']
-        cr = get(f"{B}/v1/creatives/{a['creative_id']}")['creatives'][0]['creative']
-        print('AD', cid[:8], '|', a['name'], '| creative', a['creative_id'], '| media', cr.get('top_snap_media_id'), '| squad', a['ad_squad_id'], '| ad', a['id'])
+AC = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
+camps = {c['campaign']['id']: c['campaign'] for c in pages(f"/v1/adaccounts/{AC}/campaigns?limit=1000", 'campaigns')}
+for s in pages(f"/v1/adaccounts/{AC}/adsquads?limit=1000", 'adsquads'):
+    s = s['adsquad']; c = camps.get(s['campaign_id'], {})
+    b = int(s.get('daily_budget_micro') or 0)
+    if s['status'] == 'ACTIVE' and c.get('status') == 'ACTIVE' and b >= 100000000:
+        print('SQ', s['id'], '| camp', s['campaign_id'][:8], '|', c.get('name'), '| budget', b/1e6, '| bid', int(s.get('bid_micro') or 0)/1e6)
+print('DONE')
