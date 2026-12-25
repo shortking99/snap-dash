@@ -26,15 +26,24 @@ def pages(path,key):
         j=get(url); out+=j.get(key,[]); url=j.get('paging',{}).get('next_link')
     return out
 ACC=['b8187878-54b5-4c21-aedd-c01bab6e6faa','01745176-0a74-4176-8e6c-0be2933225a3','95dffd6e-536a-4afd-b319-a0db82b2d6fa','03d4f114-df44-484e-b3b9-7c6e88d9f675']
+from concurrent.futures import ThreadPoolExecutor
+def chk(args):
+    c,a=args
+    try:
+        cr=get(f"{B}/creatives/{a['creative_id']}").get('creatives',[{}])[0].get('creative',{})
+        rs=a.get('review_status'); crs=cr.get('review_status')
+        if 'REJ' in (str(rs)+str(crs)).upper() or 'REJ' in str(a.get('status')).upper():
+            mid=cr.get('top_snap_media_id'); mn=get(f'{B}/media/{mid}').get('media',[{}])[0].get('media',{}).get('name') if mid else None
+            return ('REJ',c['name'],'|',c['id'][:8],c['status'],'| ad',a['name'],a['id'][:8],a['status'],'| ad_review',rs,a.get('review_status_reasons'),'| cr_review',crs,cr.get('review_status_details'),cr.get('review_status_reasons'),'| media',mid,mn,'| created',a.get('created_at','')[:16])
+    except Exception as e: return ('ERR',repr(e))
 for A in ACC:
     print('=== ACCOUNT',A)
     for c in pages(f'/adaccounts/{A}/campaigns?limit=1000','campaigns'):
         c=c['campaign']
         if not re.search('oil',c['name'],re.I): continue
-        for a in pages(f"/campaigns/{c['id']}/ads?limit=1000",'ads'):
-            a=a['ad']; cr=get(f"{B}/creatives/{a['creative_id']}").get('creatives',[{}])[0].get('creative',{})
-            rs=a.get('review_status'); crs=cr.get('review_status')
-            if 'REJECT' in str(rs)+str(crs) or 'REJECT' in str(a.get('status')):
-                mid=cr.get('top_snap_media_id'); mn=get(f'{B}/media/{mid}').get('media',[{}])[0].get('media',{}).get('name') if mid else None
-                print('REJ',c['name'],'|',c['id'][:8],c['status'],'| ad',a['name'],a['id'][:8],a['status'],'| ad_review',rs,a.get('review_status_reasons'),'| cr_review',crs,cr.get('review_status_details'),cr.get('review_status_reasons'),'| media',mid,mn,'| created',a.get('created_at','')[:16])
-    print('done',A)
+        ads=[(c,x['ad']) for x in pages(f"/campaigns/{c['id']}/ads?limit=1000",'ads')]
+        print('camp',c['name'],c['status'],len(ads),flush=True)
+        with ThreadPoolExecutor(8) as ex:
+            for r in ex.map(chk,ads):
+                if r: print(*r,flush=True)
+    print('done',A,flush=True)
