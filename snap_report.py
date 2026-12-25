@@ -24,19 +24,8 @@ def pages(path, key):
         j = get(url); out += j.get(key, []); url = j.get('paging', {}).get('next_link')
     return out
 
-import re
-def info(A, names):
-    camps = [c['campaign'] for c in pages(f'/v1/adaccounts/{A}/campaigns?limit=1000', 'campaigns')]
-    q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'ad', 'fields': 'spend,conversion_purchases', 'start_time': '2026-12-24T00:00:00.000+03:00', 'end_time': '2026-12-26T00:00:00.000+03:00'})
-    try: rows = get(f'{B}/v1/adaccounts/{A}/stats?{q}')['total_stats'][0]['total_stat']['breakdown_stats']['ad']
-    except Exception: rows = []
-    st = {x['id']: (x['stats'].get('spend', 0) / 1e6, x['stats'].get('conversion_purchases', 0)) for x in rows}
-    for c in camps:
-        if c['status'] != 'ACTIVE' and A.startswith('b8187878'): continue
-        for a in pages(f"/v1/campaigns/{c['id']}/ads?limit=1000", 'ads'):
-            a = a['ad']
-            if re.search(names, a['name']) and (c['status'] == 'ACTIVE' or A[:8] != 'b8187878'):
-                cr = get(f"{B}/v1/creatives/{a['creative_id']}")['creatives'][0]['creative']
-                print('AD', A[:8], c['name'][:40], '|', a['name'], '| camp', c['id'], '| creative', a['creative_id'], '| media', cr.get('top_snap_media_id'), st.get(a['id']))
-info('b8187878-54b5-4c21-aedd-c01bab6e6faa', r'^(steam [134] - CLD|doulab 3 - CLD|oil 4 test 2 - CLD|layer 4 test 2 - CLD)$')
-info('03d4f114-df44-484e-b3b9-7c6e88d9f675', r'.')
+for cid in ['43d15693-3dd6-4e65-aae1-209bd229cc69','42701c57-6f5f-418b-9922-e439a70745df','6e3de095-3889-43b7-a2a5-22fe8f79af4c','7e3967c6-1c7c-41de-bdb4-60cbf981dd86','df1c435c-6701-4cc2-bab7-96592fb786cf']:
+    for a in pages(f"/v1/campaigns/{cid}/ads?limit=1000", 'ads'):
+        a = a['ad']
+        cr = get(f"{B}/v1/creatives/{a['creative_id']}")['creatives'][0]['creative']
+        print('AD', cid[:8], '|', a['name'], '| creative', a['creative_id'], '| media', cr.get('top_snap_media_id'), '| squad', a['ad_squad_id'], '| ad', a['id'])
