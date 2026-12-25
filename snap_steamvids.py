@@ -42,7 +42,7 @@ for nm, fn in spec0['videos']:
         if st == 'READY': break
         time.sleep(6)
     print('  status', st)
-    if st == 'READY': ads.append(['steam ' + nm + ' - CLD', mid])
+    if st == 'READY': ads.append(['steam ' + nm + ' test 3 - CLD', mid])
 if len(ads) != len(spec0['videos']): print('NOT ALL MEDIA READY, stopping before campaign'); sys.exit(1)
 spec0['ads'] = ads
 json.dump([spec0], open('/tmp/spec.json', 'w'))
