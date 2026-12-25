@@ -41,12 +41,15 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <main class="w" id="m" hidden>
 <div class="vd n" id="vd">Loading…</div>
 <div class="kp" id="kp"></div>
+<h2>By ad account</h2><p class="sub">All ad accounts added together in the numbers above; here is the split. Snap purchases.</p>
+<div class="scroll"><table id="at"></table></div>
 <h2>By product</h2><p class="sub">Snap purchases. CPA green = under target, amber = over cap but under breakeven, red = over breakeven or a full target spent with no purchase.</p>
 <div class="scroll"><table id="pt"></table></div>
 <h2>Hour by hour</h2><p class="sub">Spend per hour, KSA time, newest first, with yesterday's same hour.</p>
 <div class="scroll"><table id="ht"></table></div>
 <h2>Campaigns that spent</h2>
 <div class="bar"><button id="fa" aria-pressed="true">All</button><button id="fc" aria-pressed="false">CLD only</button><button id="fh" aria-pressed="false">high bd only</button></div>
+<div class="bar" id="ab"></div>
 <div class="scroll"><table id="ct"></table></div>
 </main>
 <div class="lock" id="lk"><h2>Locked</h2><p class="sub">Open this page with your private link, or paste your key.</p><input id="ki" type="password" autocomplete="off" aria-label="Key"><button id="kb">Open</button></div>
@@ -64,7 +67,7 @@ const lim=p=>p.be??p.cap??AVG,tgt=p=>Math.min(p.cap??Infinity,p.be??Infinity)<In
 const judge=(sp,pu,p)=>{if(!pu)return sp>=tgt(p)?'cb':'';const c=sp/pu;return c<=tgt(p)?'cg':c<=lim(p)?'cw':'cb'};
 const cld=n=>/\bcld\b/i.test(n),hb=n=>/high\s*bd/i.test(n);
 const short=n=>String(n).replace(/\s*-?\s*(sku\s*:?\s*)?SA[0-9A-Z]{6,}\s*\)?/ig,'').replace(/[()]/g,'').replace(/\s+/g,' ').trim()||n;
-let D=null,day=0,flt='all',key=null;
+let D=null,day=0,flt='all',acf='',key=null;
 try{key=new URLSearchParams(location.hash.slice(1)).get('k')||localStorage.getItem('snapk')}catch(e){key=new URLSearchParams(location.hash.slice(1)).get('k')}
 async function dec(b64){const raw=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0));const salt=raw.slice(0,16),iv=raw.slice(16,28),ct=raw.slice(28);
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']);
@@ -85,15 +88,21 @@ function render(){if(!D)return;const S=day?D.y:D.t;const mins=Math.round((Date.n
  const act=D.c.filter(c=>c.s==='ACTIVE'),bud=act.reduce((a,c)=>a+c.sq.reduce((x,s)=>x+s[1],0),0);
  $('kp').innerHTML=[[usd(T.sp),'Spend'],[T.pu,'Snap purchases'],[cpa?usd(cpa):'–','CPA'],[(T.im?T.sw/T.im*100:0).toFixed(2)+'%','CTR'],[act.length,'Active campaigns'],[usd(bud).replace('.00',''),'Live daily budget'],[bud&&!day?(T.sp/bud*100).toFixed(0)+'%':'–','Budget used'],[(pf>=0?'+':'−')+usd(Math.abs(pf)).slice(0),'Est. profit']].map(([a,b])=>`<div class="k"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
  $('pt').innerHTML=`<thead><tr><th>Product</th><th>Spend</th><th>Purch.</th><th>CPA</th><th>Breakeven</th></tr></thead><tbody>${pl.map(x=>{const j=judge(x.sp,x.pu,x.p);return `<tr><td><span class="dot ${j}"></span>${esc(x.p.n)}</td><td>${usd(x.sp)}</td><td>${x.pu}</td><td class="${j}">${x.pu?usd(x.sp/x.pu):'–'}</td><td>${usd(lim(x.p))}</td></tr>`}).join('')}</tbody>`;
+ const A=D.acc||[];const an=id=>(A.find(a=>a.id===id)||{n:''}).n;const bad=A.filter(a=>a.err);
+ if(bad.length)$('vd').innerHTML+=`<small class="cb">Numbers are incomplete: ${esc(bad.map(a=>a.n+' ('+a.err+')').join(', '))}. Next refresh tries again.</small>`;
+ $('at').innerHTML=`<thead><tr><th>Ad account</th><th>Spend</th><th>Purch.</th><th>CPA</th><th>CTR</th><th>Active</th><th>Budget</th></tr></thead><tbody>${A.map(a=>{const R=rows.filter(r=>r.a===a.id);const s=k=>R.reduce((x,r)=>x+r[k],0);const sp=s('sp'),pu=s('pu'),im=s('im');const ac=act.filter(c=>c.a===a.id);const no=a.err==='not read';
+  return `<tr><td>${esc(a.n)}<br><span class="sub">${esc(a.id.slice(0,8))}${a.err?' · '+esc(a.err):''}</span></td><td>${no?'–':usd(sp)}</td><td>${no?'–':pu}</td><td>${pu?usd(sp/pu):'–'}</td><td>${im?(s('sw')/im*100).toFixed(2)+'%':'–'}</td><td>${no?'–':ac.length}</td><td>${no?'–':usd(ac.reduce((x,c)=>x+c.sq.reduce((q,z)=>q+z[1],0),0)).replace('.00','')}</td></tr>`}).join('')}<tr><td><b>Total</b></td><td><b>${usd(T.sp)}</b></td><td><b>${T.pu}</b></td><td><b>${cpa?usd(cpa):'–'}</b></td><td>${T.im?(T.sw/T.im*100).toFixed(2)+'%':'–'}</td><td>${act.length}</td><td>${usd(bud).replace('.00','')}</td></tr></tbody>`;
+ $('ab').innerHTML=[{id:'',n:'All accounts'},...A].map(a=>`<button data-a="${esc(a.id)}" aria-pressed="${acf===a.id}">${esc(a.n)}</button>`).join('');
  const d0=day?D.yday:D.today,d1=new Date(new Date(d0+'T12:00:00Z')-864e5).toISOString().slice(0,10);
  const hrs=[];let cum=0,cumY=0;for(let i=0;i<24;i++){const h=String(i).padStart(2,'0');const a=D.h[d0+'T'+h]||0,b=D.h[d1+'T'+h]||0;cum+=a;cumY+=b;if(a)hrs.push([h,a,b,cum,cumY])}hrs.reverse();
  $('ht').innerHTML=`<thead><tr><th>Hour</th><th>Spend</th><th>Yday</th><th>Day so far</th><th>Yday so far</th></tr></thead><tbody>${hrs.map(([h,a,b,c,cy])=>`<tr><td><b>${h}:00</b></td><td>${usd(a)}</td><td>${usd(b)}</td><td>${usd(c)}</td><td>${usd(cy)}</td></tr>`).join('')||'<tr><td>No spend yet</td></tr>'}</tbody>`;
- const cl=rows.filter(r=>flt==='all'||(flt==='cld'?cld(r.n):hb(r.n))).sort((a,b)=>(b.pu?b.sp/b.pu/tgt(b.p):b.sp/tgt(b.p))-(a.pu?a.sp/a.pu/tgt(a.p):a.sp/tgt(a.p)));
+ const cl=rows.filter(r=>(!acf||r.a===acf)&&(flt==='all'||(flt==='cld'?cld(r.n):hb(r.n)))).sort((a,b)=>(b.pu?b.sp/b.pu/tgt(b.p):b.sp/tgt(b.p))-(a.pu?a.sp/a.pu/tgt(a.p):a.sp/tgt(a.p)));
  $('ct').innerHTML=`<thead><tr><th>Campaign</th><th>Spend</th><th>Purch.</th><th>CPA</th><th>CTR</th><th>Bid</th><th>Budget</th></tr></thead><tbody>${cl.map(r=>{const j=judge(r.sp,r.pu,r.p);const bids=[...new Set(r.sq.map(s=>s[0]))].map(usd).join(', ');const bud=r.sq.reduce((a,s)=>a+s[1],0);
-  return `<tr><td class="nm"><span class="dot ${j}"></span>${cld(r.n)?'<span class="tg">CLD</span>':''}${esc(short(r.n))}<br><span class="sub">${esc(r.p.n)}${r.s!=='ACTIVE'?' · paused':''}${r.sq.length>1?' · '+r.sq.length+' ad sets':''}</span></td><td>${usd(r.sp)}</td><td>${r.pu}</td><td class="${j}">${r.pu?usd(r.sp/r.pu):'–'}</td><td>${r.im?(r.sw/r.im*100).toFixed(2)+'%':'–'}</td><td>${bids||'–'}</td><td>${bud?usd(bud).replace('.00',''):'–'}</td></tr>`}).join('')}</tbody>`}
+  return `<tr><td class="nm"><span class="dot ${j}"></span>${cld(r.n)?'<span class="tg">CLD</span>':''}${esc(short(r.n))}<br><span class="sub">${esc(an(r.a))} · ${esc(r.p.n)}${r.s!=='ACTIVE'?' · paused':''}${r.sq.length>1?' · '+r.sq.length+' ad sets':''}</span></td><td>${usd(r.sp)}</td><td>${r.pu}</td><td class="${j}">${r.pu?usd(r.sp/r.pu):'–'}</td><td>${r.im?(r.sw/r.im*100).toFixed(2)+'%':'–'}</td><td>${bids||'–'}</td><td>${bud?usd(bud).replace('.00',''):'–'}</td></tr>`}).join('')}</tbody>`}
 const setDay=n=>{day=n;$('bt').setAttribute('aria-pressed',String(!n));$('by').setAttribute('aria-pressed',String(!!n));render()};
 const setF=f=>{flt=f;for(const [i,v] of [['fa','all'],['fc','cld'],['fh','hb']])$(i).setAttribute('aria-pressed',String(f===v));render()};
 $('bt').onclick=()=>setDay(0);$('by').onclick=()=>setDay(1);$('fa').onclick=()=>setF('all');$('fc').onclick=()=>setF('cld');$('fh').onclick=()=>setF('hb');
+$('ab').onclick=e=>{const b=e.target.closest('button');if(b){acf=b.dataset.a;render()}};
 $('kb').onclick=()=>{key=$('ki').value.trim();load()};
 load();setInterval(load,60000);setInterval(render,30000);
 })();
