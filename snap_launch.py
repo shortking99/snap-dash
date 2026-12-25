@@ -48,10 +48,11 @@ for s in specs:
     c, j = call('GET', f"{B}/creatives/{ta['creative_id']}")
     tcr = j['creatives'][0]['creative']
     CDROP = DROP | {'packaging_status','semantic_id','shareable','review_status','review_status_details'}
-    url0 = tcr['web_view_properties']['url'].split('?')[0]
-    for nm, media in s['ads']:
+    url0 = s.get('url') or tcr['web_view_properties']['url'].split('?')[0]
+    for nm, media, *hl in s['ads']:
         cr = clean(tcr); [cr.pop(k, None) for k in CDROP]
         cr['name'] = nm; cr['top_snap_media_id'] = media; cr['brand_name'] = 'souqlak.store'
+        if hl: cr['headline'] = hl[0]
         cr['web_view_properties'] = dict(cr['web_view_properties']); cr['web_view_properties']['url'] = url0 + '?utm_source=snap&utm_medium=paid&utm_campaign={{campaign.id}}&utm_term={{adSet.id}}&utm_content={{ad.id}}'
         c, j = call('POST', f"{B}/adaccounts/{tcr['ad_account_id']}/creatives", {'creatives': [cr]})
         if c != 200 or j['creatives'][0].get('sub_request_status') != 'SUCCESS': print('  CREATIVE FAIL', nm, c, json.dumps(j)[:900]); continue
