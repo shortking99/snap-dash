@@ -54,7 +54,17 @@ for cr in srcc:
     if mname in have and have[mname].get('media_status') == 'READY': mids.append(have[mname]['id']); print(' reuse', mname); continue
     data = urllib.request.urlopen(urllib.request.Request(m['download_link']), timeout=300).read(); print(' downloaded', mname, len(data))
     c, j = call('POST', f'{B}/v1/adaccounts/{t}/media', {'media': [{'name': mname, 'type': 'VIDEO', 'ad_account_id': t}]})
-    mid = j['media'][0]['media']['id']; c, r = upload(mid, mname, data); print(' upload', c, r[:100])
+    mid = j['media'][0]['media']['id']
+    if len(data) > 31_000_000:
+        import subprocess, tempfile
+        d = tempfile.mkdtemp(); open(d + '/in.mp4', 'wb').write(data)
+        for crf in ('23', '26', '29'):
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', d + '/in.mp4', '-c:v', 'libx264', '-crf', crf, '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', d + '/out.mp4'], check=True)
+            data = open(d + '/out.mp4', 'rb').read(); print('  recompressed crf', crf, len(data))
+            if len(data) < 30_000_000: break
+    c, r = upload(mid, mname, data)
+    if c != 200: print('UPLOAD FAIL', c, r); sys.exit(1)
+    print(' upload', c, r[:100])
     st = ''
     for _ in range(40):
         st = get(f'{B}/v1/media/{mid}')['media'][0]['media']['media_status']
