@@ -1,0 +1,33 @@
+[
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "name": "layer - new vids - test 2 - target - CLD",
+  "url": "https://www.souqlak.store/products/layer",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "layer 1 test 2 - CLD",
+    "c29cbf53-31a2-475a-8e1f-c0a37a8c8576",
+    "منشر الغسيل العصري الأكثر طلبا"
+   ],
+   [
+    "layer 2 test 2 - CLD",
+    "e5b6e1af-b586-4a3e-ad44-d88d877e7d3d",
+    "انشر غسيلك بدون مساحة كبيرة"
+   ],
+   [
+    "layer 3 test 2 - CLD",
+    "2fea56e5-c1f7-4fed-894b-707e0608629e",
+    "منشر عملي يرتب غسيلك بسهولة"
+   ],
+   [
+    "layer 4 test 2 - CLD",
+    "632d83c9-ec69-4f08-b87c-eeb091fa4e78",
+    "وداعا لزحمة الغسيل في البيت"
+   ]
+  ]
+ }
+]
