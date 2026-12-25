@@ -25,7 +25,7 @@ def pages(path, key):
     return out
 A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
 T = ['01745176-0a74-4176-8e6c-0be2933225a3','95dffd6e-536a-4afd-b319-a0db82b2d6fa','03d4f114-df44-484e-b3b9-7c6e88d9f675']
-SRC = ['5a96152c-d220-475e-8e42-4319f7d45444','9394f44a-8129-4b89-9385-f64e9c15fc2b','1c314293-7464-321e-ab07-1c49adf7aed2','81f0fd33-4629-39d7-a279-969bbfa600d5']
+SRC = ['5a96152c-d220-475e-8e42-4319f7d45444','9394f44a-8129-4b89-9385-f64e9c15fc2b','81f0fd33-4629-39d7-a279-969bbfa600d5','f5a913a5-e8fa-3fa9-ae53-62b6e2e557b7']
 NAME = 'workout - target - SA050201GTGM99 - CLD'
 import time, re
 JH = dict(H); JH['Content-Type'] = 'application/json'
@@ -59,6 +59,7 @@ def upload(mid, name, data):
     req = urllib.request.Request(f'{B}/v1/media/{mid}/upload', method='POST', data=body, headers={'Authorization': H['Authorization'], 'Content-Type': 'multipart/form-data; boundary=' + bd})
     try: return 200, urllib.request.urlopen(req, timeout=600).read().decode()[:300]
     except urllib.error.HTTPError as e: return e.code, e.read().decode()[:500]
+    except Exception as e: return 0, repr(e)
 for t in T:
     print('=== ACCOUNT', t)
     have = {m['media']['name']: m['media'] for m in pages(f'/v1/adaccounts/{t}/media?limit=1000', 'media')}
