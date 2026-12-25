@@ -27,7 +27,7 @@ A = 'b8187878-54b5-4c21-aedd-c01bab6e6faa'
 med = [m['media'] for m in pages(f'/v1/adaccounts/{A}/media?limit=1000', 'media')]
 med.sort(key=lambda m: m.get('created_at',''), reverse=True)
 print('media total', len(med))
-for m in med[:0]:
+for m in med[:int(json.load(open(sys.argv[1])).get("list_media", 0))]:
     print('MEDIA', m['id'], m.get('created_at','')[:19], m.get('type'), m.get('media_status'), repr(m.get('name')), m.get('duration_in_ms'))
 ops = json.load(open(sys.argv[1]))
 for ad in ops.get('template_ads', []):
