@@ -24,6 +24,13 @@ def seal(b):
 def unseal(t):
     raw = base64.b64decode(t); return _aes(raw[:16]).decrypt(raw[16:28], raw[28:], None)
 
+def add_late_orders(hours, today, day_h, now_h):
+    """Snap's hourly report and its day total are not refreshed together: sometimes one already has an order the other lacks.
+    Trust the higher count, and book the extra orders on the current hour."""
+    for cid, (_, orders) in today.items():
+        h = hours.get(cid, {}); extra = orders - G.total(h, day_h, now_h + 1)[1]
+        if h and extra > 0: s, o = h.get(now_h, (0, 0)); h[now_h] = (s, o + extra)
+
 # ---------- Snap ----------
 class Snap:
     def __init__(self):
@@ -65,10 +72,13 @@ class Snap:
             for x in c.get('timeseries', []):
                 s, o = x['stats'].get('spend', 0) / 1e6, x['stats'].get('conversion_purchases', 0)
                 if s or o: hours.setdefault(c['id'], {})[hour_of(parse(x['start_time']))] = (s, o)
-        q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'campaign', 'start_time': iso(day0 - datetime.timedelta(days=days)), 'end_time': iso(day0), 'fields': 'spend,conversion_purchases'})
-        t = self.call('GET', f'{SNAP}/v1/adaccounts/{acc}/stats?{q}')['total_stats'][0]
-        if t.get('sub_request_status') != 'SUCCESS': raise RuntimeError('history not ready')
-        past = {c['id']: (c['stats'].get('spend', 0) / 1e6, c['stats'].get('conversion_purchases', 0)) for c in t['total_stat'].get('breakdown_stats', {}).get('campaign', [])}
+        def totals(a, b):
+            q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'campaign', 'start_time': iso(a), 'end_time': iso(b), 'fields': 'spend,conversion_purchases'})
+            t = self.call('GET', f'{SNAP}/v1/adaccounts/{acc}/stats?{q}')['total_stats'][0]
+            if t.get('sub_request_status') != 'SUCCESS': raise RuntimeError('totals not ready')
+            return {c['id']: (c['stats'].get('spend', 0) / 1e6, c['stats'].get('conversion_purchases', 0)) for c in t['total_stat'].get('breakdown_stats', {}).get('campaign', [])}
+        add_late_orders(hours, totals(day0, end), hour_of(day0), hour_of(now))
+        past = totals(day0 - datetime.timedelta(days=days), day0)
         return camps, hours, past
     def squads(self, cid):
         return [s for s in self.pages(f'/v1/campaigns/{cid}/adsquads', 'adsquads') if s.get('status') == 'ACTIVE']

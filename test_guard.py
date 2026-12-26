@@ -49,6 +49,9 @@ class Rules(unittest.TestCase):
         for n, k in {'remix 2 - oil - target - SA040501FPTO0099 - CLD': 'oil', 'layer - new vids - CLD': 'other', 'high bd - workout clone - target - SA050201GTGM99 - CLD': 'workout', 'saroukh - new vids': 'saroukh', 'chaffat - x': 'chaffat'}.items():
             self.assertEqual(G.product_of(n, P), k)
 class Runs(unittest.TestCase):
+    def test_late_orders_from_day_total(self):
+        h = {'a': {H - 1: (12, 2)}, 'b': {H - 1: (5, 3)}}; guard.add_late_orders(h, {'a': (12, 3), 'b': (5, 1), 'c': (0, 1)}, D, H)
+        self.assertEqual(h, {'a': {H - 1: (12, 2), H: (0, 1)}, 'b': {H - 1: (5, 3)}})
     def test_dry_never_writes_and_logs_once(self):
         s, m = FakeSnap({'a': camp(), 'g': camp()}, {'a': {H - 1: (12, 0)}, 'g': GOOD}), FakeStore()
         go(s, m, 'dry'); go(s, m, 'dry'); self.assertEqual(s.writes, []); self.assertEqual([x['act'] for x in m.s['log']], ['pause'])
