@@ -165,6 +165,7 @@ def run(cfg, snap, store, now):
         since = m.get('since', 0) if (mine and live) else hour_of(touched)
         if hour_of(touched) < min(h): since = 0
         if m.get('off'):
+            print('off', cid[:8], m['off'], 'untouched' if mine else 'changed by someone', touched.strftime('%H:%M'), parse(m['at']).strftime('%H:%M'), 'since', since - day_h, m.get('since', 0) - day_h)
             person_on = live and c['status'] == 'ACTIVE'
             if person_on: st['camps'][cid] = m = {}
             else:
