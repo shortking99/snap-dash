@@ -30,8 +30,14 @@ class Snap:
         cid = os.environ.get('SNAP_CLIENT_ID') or '3d0daea9-147a-431e-9fe1-c687fbbe48db'
         rt = os.environ.get('SNAP_REFRESH_TOKEN') or unseal(open('token.enc').read()).decode()
         form = urllib.parse.urlencode({'grant_type': 'refresh_token', 'client_id': cid, 'client_secret': os.environ['SNAP_CLIENT_SECRET'], 'refresh_token': rt}).encode()
-        self.h = {'Authorization': 'Bearer ' + json.load(urllib.request.urlopen('https://accounts.snapchat.com/login/oauth2/access_token', form, timeout=30))['access_token'],
-                  'Content-Type': 'application/json'}
+        for wait in (10, 20, 40, 60, 0):  # Snap limits how often one can sign in; the dashboard uses the same sign-in
+            try: tok = json.load(urllib.request.urlopen('https://accounts.snapchat.com/login/oauth2/access_token', form, timeout=30))['access_token']; break
+            except urllib.error.HTTPError as e:
+                if not wait or e.code not in (429, 500, 502, 503, 504): raise
+            except (urllib.error.URLError, TimeoutError):
+                if not wait: raise
+            print('sign-in busy, trying again'); time.sleep(wait)
+        self.h = {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}
     def call(self, method, url, body=None):
         data = json.dumps(body).encode() if body is not None else None
         for i in range(4):
