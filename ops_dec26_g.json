@@ -1,0 +1,9 @@
+[{"type":"campaign","id":"256cbe8b-66be-3628-a25b-df0dc4246e69","status":"ACTIVE"},
+{"type":"squad","id":"bc07a959-c9b0-36fd-89b9-936414720b0f","delta_micro":500000,"expect_old":4100000},
+{"type":"squad","id":"148f401d-7559-39af-b07e-55578dbeabc7","delta_micro":500000,"expect_old":4100000,"budget_micro":151875000},
+{"type":"squad","id":"94fbc82c-7866-4990-a227-64a1113473d6","delta_micro":500000,"expect_old":3650000,"budget_micro":151875000},
+{"type":"squad","id":"c6632a13-8ed9-3eba-a085-c04b405b0f4f","delta_micro":500000,"expect_old":4100000,"budget_micro":101250000},
+{"type":"squad","id":"d43be32e-9122-4b12-903f-af3c2341d7de","delta_micro":500000,"expect_old":4100000,"budget_micro":101250000},
+{"type":"squad","id":"f8912799-ed1d-4f93-8560-cd79d55be474","delta_micro":500000,"expect_old":3770000,"budget_micro":101250000},
+{"type":"squad","id":"9f9633fd-16ad-3819-8eee-fe34a0a492f2","delta_micro":500000,"expect_old":3150000},
+{"type":"squad","id":"2dd6182c-1f60-4ab2-a962-a2558032b585","delta_micro":500000,"expect_old":4350000}]
