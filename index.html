@@ -42,6 +42,8 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <main class="w" id="m" hidden>
 <div class="vd n" id="vd">Loading…</div>
 <div class="kp" id="kp"></div>
+<h2>Loss guard</h2><p class="sub" id="gs">Loading…</p>
+<div class="scroll"><table id="gt"></table></div>
 <h2>By ad account</h2><p class="sub">All ad accounts added together in the numbers above; here is the split. Snap purchases. Winning = CPA under its cap (never over $6). Watch = over the cap but not losing. Losing = CPA over breakeven, or a full cap spent with no order. +/− = est. profit.</p>
 <div class="scroll"><table id="at"></table></div>
 <h2>By product</h2><p class="sub">Snap purchases. CPA green = under target, amber = over cap but under breakeven, red = over breakeven or a full target spent with no purchase.</p>
@@ -80,8 +82,15 @@ async function dec(b64){const raw=Uint8Array.from(atob(b64.trim()),c=>c.charCode
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']);
  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},k,ct)))}
+const ACT={pause:['Paused','bad'],cut:['Bid lowered','warn'],revive:['Back on','good'],watch:['Watching','warn'],alert:['Alert','bad']};
+async function guard(){try{const r=await fetch('https://raw.githubusercontent.com/shortking99/snap-dash/guard-state/guard.enc?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const g=await dec(await r.text()),l=g.last||{};
+ const m=Math.round((Date.now()-new Date(l.t))/6e4),dry=l.mode!=='live';
+ $('gs').textContent=`${dry?(l.frozen?'Frozen: it only writes down what it would do.':'Test mode: it changes nothing, it only writes down what it would do.'):'On: it acts by itself.'} Last check ${m<1?'just now':m+' min ago'}${m>90?' (late, it may have stopped)':''}.${l.failed&&l.failed.length?' Could not read: '+l.failed.join(', ')+'.':''}`;
+ const L=(g.log||[]).slice(-40).reverse();
+ $('gt').innerHTML='<tr><th>Campaign</th><th>Action</th><th style="text-align:left">Why</th><th>Time</th></tr>'+(L.length?L.map(x=>{const a=ACT[x.act]||[x.act,''];return`<tr><td class="nm">${esc(x.n)}</td><td><span class="pill ${a[1]}">${x.mode==='live'?'':'Would be: '}${esc(a[0])}</span>${x.ok?'':'<br>not confirmed'}</td><td style="text-align:left;white-space:normal;min-width:180px">${esc(x.why)}</td><td>${new Date(x.t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`}).join(''):'<tr><td colspan="4">Nothing to do so far.</td></tr>')}
+ catch(e){$('gs').textContent='The guard log could not be read right now.'}}
 async function load(){if(!key){$('m').hidden=true;$('lk').hidden=false;$('st').textContent='Type your DASH_KEY below to open.';return}
- try{const r=await fetch('data.enc?t='+Date.now(),{cache:'no-store'});D=await dec(await r.text());try{localStorage.setItem('snapk',key)}catch(e){}$('m').hidden=false;$('lk').hidden=true;render()}
+ try{const r=await fetch('data.enc?t='+Date.now(),{cache:'no-store'});D=await dec(await r.text());try{localStorage.setItem('snapk',key)}catch(e){}$('m').hidden=false;$('lk').hidden=true;render();guard()}
  catch(e){if(!D){$('m').hidden=true;$('lk').hidden=false;$('st').textContent='Could not open: '+(e&&e.name==='OperationError'?'wrong key, type it again':(e&&e.message||e))}}}
 function render(){if(!D)return;const S=day?D.y:D.t;const mins=Math.round((Date.now()-new Date(D.at))/6e4);
  $('st').textContent=`Snap data from ${new Date(D.at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} (${mins<1?'just now':mins+' min ago'}) · ${day?'Yesterday':'Today'} ${day?D.yday:D.today} KSA`;
