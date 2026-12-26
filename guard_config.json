@@ -6,26 +6,42 @@
   "never_touch": [],
   "_never_touch": "campaign ids (or their first 8 characters) the guard must leave alone",
   "rules": {
-    "zero_spend": 10, "cpa_spend": 15,
-    "carry_spend": 10, "carry_today_min": 5,
-    "cold_hours": 3, "cold_spend": 15, "bid_cut": 0.5, "bid_floor": 2.5, "after_cut_spend": 8, "max_squads_for_cut": 3,
-    "revive_before_hour": 23, "max_pauses_per_run": 6,
-    "outage_hours": 2, "outage_spend": 50, "account_cpa": 6.0
+    "zero_winner": 10,
+    "zero_new": 8,
+    "one_order_spend": 14,
+    "winner_orders": 5,
+    "winner_days": 7,
+    "carry_spend": 10,
+    "carry_today_min": 5,
+    "cold_hours": 3,
+    "cold_spend": 15,
+    "bid_cut": 0.5,
+    "bid_floor": 2.5,
+    "after_cut_spend": 8,
+    "max_squads_for_cut": 3,
+    "revive_before_hour": 23,
+    "max_pauses_per_run": 6,
+    "outage_hours": 2,
+    "outage_spend": 50,
+    "account_cpa": 6.0
   },
   "accounts": {
-    "b8187878-54b5-4c21-aedd-c01bab6e6faa": "Main", "01745176-0a74-4176-8e6c-0be2933225a3": "Account 1",
-    "95dffd6e-536a-4afd-b319-a0db82b2d6fa": "Account 2", "03d4f114-df44-484e-b3b9-7c6e88d9f675": "Account 3"
+    "b8187878-54b5-4c21-aedd-c01bab6e6faa": "Main",
+    "01745176-0a74-4176-8e6c-0be2933225a3": "Account 1",
+    "95dffd6e-536a-4afd-b319-a0db82b2d6fa": "Account 2",
+    "03d4f114-df44-484e-b3b9-7c6e88d9f675": "Account 3"
   },
   "products": {
-    "doulab":   {"sku": ["SA030103BJN599"], "words": ["doulab"], "cap": 7.0, "breakeven": 8.87},
-    "bathroom": {"sku": ["SA030104CSNEW0099"], "words": ["bath", "shelf"], "cap": 6.0, "breakeven": 6.0},
-    "speaker":  {"sku": ["SA030106GKY399"], "words": ["speaker", "quran"], "cap": 5.8, "breakeven": 5.8},
-    "saroukh":  {"sku": ["SA050402SZ0099"], "words": ["saroukh", "rocket"], "cap": 5.8, "breakeven": 6.19},
-    "steam":    {"sku": ["SA030107TAG799"], "words": ["steam"], "cap": 5.6, "breakeven": 5.74},
-    "table":    {"sku": ["SA05100130099"], "words": ["table"], "cap": 5.5, "breakeven": 5.5},
-    "chaffat":  {"sku": ["SA030104MUO399", "SA030401SHMS02"], "words": ["chaffat"], "cap": 5.2, "breakeven": 5.36},
-    "workout":  {"sku": ["SA050201GTGM99"], "words": ["workout"], "cap": 5.2, "breakeven": 5.3},
-    "oil":      {"sku": ["SA040501FPTO0099"], "words": ["oil"], "cap": 5.1, "breakeven": 5.19},
-    "other":    {"sku": [], "words": [], "cap": 6.0, "breakeven": 6.0}
-  }
+    "doulab": {"sku": ["SA030103BJN599"], "words": ["doulab"], "breakeven": 8.87, "line": 7.37},
+    "bathroom": {"sku": ["SA030104CSNEW0099"], "words": ["bath", "shelf"], "breakeven": 8.08, "line": 6.58},
+    "speaker": {"sku": ["SA030106GKY399"], "words": ["speaker", "quran"], "breakeven": 5.8, "line": 5.8},
+    "saroukh": {"sku": ["SA050402SZ0099"], "words": ["saroukh", "rocket"], "breakeven": 6.19, "line": 6.19},
+    "steam": {"sku": ["SA030107TAG799"], "words": ["steam"], "breakeven": 5.74, "line": 5.74},
+    "table": {"sku": ["SA05100130099"], "words": ["table"], "breakeven": 5.5, "line": 5.5},
+    "chaffat": {"sku": ["SA030104MUO399", "SA030401SHMS02"], "words": ["chaffat"], "breakeven": 5.36, "line": 5.36},
+    "workout": {"sku": ["SA050201GTGM99"], "words": ["workout"], "breakeven": 5.3, "line": 5.3},
+    "oil": {"sku": ["SA040501FPTO0099"], "words": ["oil"], "breakeven": 5.19, "line": 5.19},
+    "other": {"sku": [], "words": [], "breakeven": 6, "line": 6}
+  },
+  "_products": "line = highest CPA allowed from 2 orders up: the breakeven; breakeven minus 1.5 when it is 8 or more; the cap where there is no breakeven yet"
 }

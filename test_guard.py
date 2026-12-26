@@ -6,11 +6,11 @@ NOW = datetime.datetime(2026, 12, 26, 14, 20, tzinfo=guard.TZ); H = guard.hour_o
 MAIN = list(CFG['accounts'])[0]
 
 class FakeSnap:
-    def __init__(self, camps, hours, bid=4.0, broken=()):
-        self.c, self.hrs, self.bid, self.broken, self.writes = camps, hours, bid, broken, []
-    def account(self, acc, day0, now):
+    def __init__(self, camps, hours, bid=4.0, broken=(), past=None):
+        self.past = past or {}; self.c, self.hrs, self.bid, self.broken, self.writes = camps, hours, bid, broken, []
+    def account(self, acc, day0, now, days):
         if acc in self.broken: raise RuntimeError('503')
-        return (copy.deepcopy(self.c), self.hrs) if acc == MAIN else ({}, {})
+        return (copy.deepcopy(self.c), self.hrs, self.past) if acc == MAIN else ({}, {}, {})
     def squads(self, cid): return [{'id': 's', 'bid_micro': int(self.bid * 1e6)}]
     def set_status(self, cid, want, expect):
         if self.c[cid]['status'] != expect: return False
@@ -26,12 +26,18 @@ def go(snap, store, mode='live', now=NOW, **kw):
 GOOD = {H - 1: (5, 2)}  # a healthy campaign, so that the tracking check stays quiet
 
 class Rules(unittest.TestCase):
-    def d(self, hours, prod='steam', since=0, cut=None): return G.decide(hours, H, D, since, P[prod], R, cut)[:2]
-    def test_zero(self):
-        self.assertEqual(self.d({H - 1: (9.9, 0)}), (None, None)); self.assertEqual(self.d({H - 1: (9, 0), H: (1, 0)}), ('zero', 'pause'))
-    def test_cpa_per_product(self):
-        h = {H - 5: (18, 3)}; self.assertEqual(self.d(h, 'steam')[1], 'pause'); self.assertIsNone(self.d(h, 'doulab')[1])
-        self.assertIsNone(self.d({H - 5: (14.9, 1)})[1])
+    def d(self, hours, prod='steam', since=0, cut=None, win=False): return G.decide(hours, H, D, since, P[prod], R, cut, win)[:2]
+    def test_zero_new_and_winner(self):
+        self.assertIsNone(self.d({H - 1: (7.9, 0)})[1]); self.assertEqual(self.d({H - 1: (7, 0), H: (1, 0)}), ('zero', 'pause'))
+        self.assertIsNone(self.d({H - 1: (9.9, 0)}, win=True)[1]); self.assertEqual(self.d({H - 1: (10, 0)}, win=True), ('zero', 'pause'))
+    def test_one_order(self): self.assertIsNone(self.d({H - 1: (13.9, 1)})[1]); self.assertEqual(self.d({H - 1: (14, 1)}, 'doulab'), ('one', 'pause'))
+    def test_line_per_product(self):
+        h = {H - 5: (18, 3)}; self.assertEqual(self.d(h, 'steam'), ('cpa', 'pause')); self.assertIsNone(self.d(h, 'doulab')[1])
+        self.assertEqual(self.d({H - 5: (15, 2)}, 'doulab')[1], 'pause'); self.assertIsNone(self.d({H - 5: (10.3, 2)}, 'oil')[1]); self.assertEqual(self.d({H - 5: (10.5, 2)}, 'oil')[1], 'pause')
+    def test_lines_follow_breakevens(self):
+        for k, p in P.items(): self.assertAlmostEqual(p['line'], p['breakeven'] - (1.5 if p['breakeven'] >= 8 else 0), msg=k)
+    def test_winner(self):
+        w = lambda *x: G.is_winner(x, P['steam'], R); self.assertTrue(w(50, 10)); self.assertFalse(w(60, 10)); self.assertFalse(w(10, 4)); self.assertFalse(w(0, 0))
     def test_fresh_spend_not_judged_from_3_orders(self): self.assertIsNone(self.d({H - 5: (16, 3), H: (6, 0)})[1])
     def test_carry(self):
         self.assertEqual(self.d({D - 3: (6, 0), H - 1: (5, 0)}), ('carry', 'pause')); self.assertIsNone(self.d({D - 3: (6, 1), H - 1: (5, 0)})[1])
@@ -52,6 +58,9 @@ class Runs(unittest.TestCase):
         s.hrs['a'][H] = (0, 3); go(s, m); self.assertEqual(s.writes[-1], ('a', 'ACTIVE'))
         s.hrs['a'][H] = (20, 3); go(s, m, now=NOW + datetime.timedelta(hours=1)); self.assertEqual(s.writes[-1], ('a', 'PAUSED'))
         s.hrs['a'][H] = (20, 30); go(s, m, now=NOW + datetime.timedelta(hours=1)); self.assertEqual(len(s.writes), 3)
+    def test_winner_gets_more_room(self):
+        s, m = FakeSnap({'a': camp(), 'b': camp(), 'g': camp()}, {'a': {H - 1: (9, 0)}, 'b': {H - 1: (9, 0)}, 'g': GOOD}, past={'a': (50, 10)}), FakeStore()
+        go(s, m); self.assertEqual(s.writes, [('b', 'PAUSED')])
     def test_leaves_what_a_person_paused(self):
         s, m = FakeSnap({'a': camp(status='PAUSED'), 'g': camp()}, {'a': {H - 1: (12, 6)}, 'g': GOOD}), FakeStore(); go(s, m); self.assertEqual(s.writes, [])
     def test_person_switches_it_back_on(self):

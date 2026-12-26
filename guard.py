@@ -46,8 +46,8 @@ class Snap:
         while url:
             j = self.call('GET', url); out += [x[key[:-1]] for x in j.get(key, [])]; url = j.get('paging', {}).get('next_link')
         return out
-    def account(self, acc, day0, now):
-        """Campaigns, and their spend and orders per hour, from yesterday 00:00 KSA until now."""
+    def account(self, acc, day0, now, days):
+        """Campaigns, and their spend and orders per hour, from yesterday 00:00 KSA until now; and totals of the `days` days before today."""
         camps = {c['id']: c for c in self.pages(f'/v1/adaccounts/{acc}/campaigns?limit=1000', 'campaigns')}
         end = now.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1)
         q = urllib.parse.urlencode({'granularity': 'HOUR', 'breakdown': 'campaign', 'start_time': iso(day0 - datetime.timedelta(days=1)), 'end_time': iso(end), 'fields': 'spend,conversion_purchases'})
@@ -59,7 +59,11 @@ class Snap:
             for x in c.get('timeseries', []):
                 s, o = x['stats'].get('spend', 0) / 1e6, x['stats'].get('conversion_purchases', 0)
                 if s or o: hours.setdefault(c['id'], {})[hour_of(parse(x['start_time']))] = (s, o)
-        return camps, hours
+        q = urllib.parse.urlencode({'granularity': 'TOTAL', 'breakdown': 'campaign', 'start_time': iso(day0 - datetime.timedelta(days=days)), 'end_time': iso(day0), 'fields': 'spend,conversion_purchases'})
+        t = self.call('GET', f'{SNAP}/v1/adaccounts/{acc}/stats?{q}')['total_stats'][0]
+        if t.get('sub_request_status') != 'SUCCESS': raise RuntimeError('history not ready')
+        past = {c['id']: (c['stats'].get('spend', 0) / 1e6, c['stats'].get('conversion_purchases', 0)) for c in t['total_stat'].get('breakdown_stats', {}).get('campaign', [])}
+        return camps, hours, past
     def squads(self, cid):
         return [s for s in self.pages(f'/v1/campaigns/{cid}/adsquads', 'adsquads') if s.get('status') == 'ACTIVE']
     def get_campaign(self, cid): return self.call('GET', f'{SNAP}/v1/campaigns/{cid}')['campaigns'][0]['campaign']
@@ -113,16 +117,16 @@ def run(cfg, snap, store, now):
         log.append({'t': now.isoformat(timespec='minutes'), 'id': cid, 'n': name, 'rule': rule, 'act': act, 'why': why, 'mode': mode, 'ok': ok})
         did.append(act); print(f'{mode} {act:7}{rule:8}{cid[:8]}{"" if ok else "  NOT CONFIRMED"}')
     day0 = datetime.datetime.combine(now.date(), datetime.time(), TZ); day_h, now_h = hour_of(day0), hour_of(now)
-    camps, hours, failed = {}, {}, []
+    camps, hours, past, failed = {}, {}, {}, []
     def read(acc):
-        try: return acc, snap.account(acc, day0, now), None
+        try: return acc, snap.account(acc, day0, now, r['winner_days']), None
         except Exception as e: return acc, None, e
     with ThreadPoolExecutor(4) as ex:
         for acc, res, err in ex.map(read, cfg['accounts']):
             if err: failed.append(cfg['accounts'][acc]); print('could not read', cfg['accounts'][acc], str(err)[:160]); continue
             sp = sum(s for h in res[1].values() for k, (s, o) in h.items() if k >= day_h)
             if sp < st['spent'].get(acc, 0) - 0.5: failed.append(cfg['accounts'][acc]); print('old numbers from', cfg['accounts'][acc], '- skipped'); continue
-            st['spent'][acc] = sp; camps.update(res[0]); hours.update(res[1])
+            st['spent'][acc] = sp; camps.update(res[0]); hours.update(res[1]); past.update(res[2])
     spent, orders = (sum(x) for x in zip(*[G.total(h, day_h, now_h + 1) for h in hours.values()])) if hours else (0, 0)
     down = G.tracking_down(hours.values(), now_h, r)
     if down and not st.get('down'): note('-' * 8, 'All accounts', 'outage', 'alert', 'Money is being spent but no order arrived anywhere: check the store and the pixel. Nothing is paused.')
@@ -142,13 +146,13 @@ def run(cfg, snap, store, now):
             if person_on: st['camps'][cid] = m = {}
             else:
                 ok, s, o = G.can_revive(h, day_h, m.get('since', 0), now_h, p)
-                if m['off'] in ('zero', 'cpa', 'carry') and not m.get('revived') and ok and now.hour < r['revive_before_hour'] and (mine or not live) and not down:
+                if m['off'] in ('zero', 'one', 'cpa', 'carry') and not m.get('revived') and ok and now.hour < r['revive_before_hour'] and (mine or not live) and not down:
                     good = snap.set_status(cid, 'ACTIVE', 'PAUSED') if live else True
                     note(cid, name, 'late', 'revive', f'late orders: {o} orders, CPA {G.money(s / o)}', good)
                     if good: m.update(off=None, revived=True, at=datetime.datetime.now(TZ).isoformat())
                 continue
         if c['status'] != 'ACTIVE' or not G.total(h, day_h, now_h + 1)[0]: continue
-        rule, act, why = G.decide(h, now_h, day_h, since, p, r, m.get('cut'))
+        rule, act, why = G.decide(h, now_h, day_h, since, p, r, m.get('cut'), G.is_winner(past.get(cid, (0, 0)), p, r))
         if act: todo.append((cid, name, m, since, rule, act, why, G.total(h, day_h, now_h + 1), p))
     todo.sort(key=lambda x: x[7][1] * x[8]['breakeven'] - x[7][0])  # biggest loss first
     pauses = 0
