@@ -1,0 +1,106 @@
+[
+ {
+  "template_campaign": "91521396-008e-405a-9d90-7b1327bf05f3",
+  "template_squad": "51d0e697-b69e-42ba-b60d-88a84eaf14f3",
+  "template_ad": "3e7aaa5e-a4c5-43a6-ada8-428321670c9e",
+  "name": "high bd - steam clone - target - SA030107TAG799 - CLD",
+  "bid_micro": 4000000,
+  "daily_budget_micro": 65000000,
+  "ads": [
+   [
+    "stm 2cf2 - CLD",
+    "2cf29ca4-768b-40fb-88d9-2b89a6e72582"
+   ],
+   [
+    "stm 2e2d - CLD",
+    "2e2d2074-59e9-4c9b-b7b2-5abc01e80799"
+   ],
+   [
+    "stm 36a9 - CLD",
+    "36a9330e-62d7-4888-b035-c6b64db2daf5"
+   ],
+   [
+    "child steam fcbf - CLD",
+    "fcbfc586-185f-4a16-a54e-5af72dd2063f"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "ac8dde34-7375-4f7b-95a7-618575b29e5e",
+  "template_squad": "08033d52-e94f-414b-b259-bdbc5ea6c3df",
+  "template_ad": "cfbebfeb-1d45-4f53-b051-ffcff6afc72b",
+  "name": "high bd - workout clone - target - SA050201GTGM99 - CLD",
+  "bid_micro": 3400000,
+  "daily_budget_micro": 50000000,
+  "ads": [
+   [
+    "workout 6-2 - CLD",
+    "5a96152c-d220-475e-8e42-4319f7d45444"
+   ],
+   [
+    "workout 6-3 - CLD",
+    "9394f44a-8129-4b89-9385-f64e9c15fc2b"
+   ],
+   [
+    "workout 6-1 b - CLD",
+    "ecc3c983-4e72-31ed-91ed-d146f7289c3f"
+   ],
+   [
+    "workout 6-1 c - CLD",
+    "f5a913a5-e8fa-3fa9-ae53-62b6e2e557b7"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "name": "high bd - doulab clone - target - SA030103BJN599 - CLD",
+  "bid_micro": 3600000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "dlb old 1 - CLD",
+    "576e608e-5f23-4b0a-b598-56345428d9da"
+   ],
+   [
+    "dlb ai 1 b - CLD",
+    "6cbddf89-7aac-44f9-a6ae-7c1378648ac0"
+   ],
+   [
+    "dlb ai 1 c - CLD",
+    "2e369b08-7171-4377-943d-d1add5a80b6c"
+   ],
+   [
+    "dlb ai 1 d - CLD",
+    "08a7695f-1617-4771-b4b2-e9b0853813f7"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7c516caf-3b74-437c-85ad-4904e879a0aa",
+  "template_squad": "bc8d2790-221f-441e-ad4d-a9ae3c272556",
+  "template_ad": "b0d2eba0-c443-476c-a08b-009da2068149",
+  "name": "high bd - oil clone - target - SA040501FPTO0099 - CLD",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "oil new - CLD",
+    "d350cfb4-8796-4dac-afa2-67f685326e43"
+   ],
+   [
+    "oil new b - CLD",
+    "f1f78146-24f0-44e9-a933-d7f9e63079b5"
+   ],
+   [
+    "oil new c - CLD",
+    "e77b8af0-c50b-412b-abb0-60759082af1c"
+   ],
+   [
+    "oil 12 nov - CLD",
+    "1b6cf623-225f-481b-a368-a608468c6f1d"
+   ]
+  ]
+ }
+]
