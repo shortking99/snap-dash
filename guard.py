@@ -62,7 +62,7 @@ class Snap:
     def account(self, acc, day0, now, days):
         """Campaigns, and their spend and orders per hour, from yesterday 00:00 KSA until now; and totals of the `days` days before today."""
         camps = {c['id']: c for c in self.pages(f'/v1/adaccounts/{acc}/campaigns?limit=1000', 'campaigns')}
-        end = now.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1)
+        end = day0 + datetime.timedelta(days=1)  # always the whole day: asked "until this hour", Snap answers with an older order count
         q = urllib.parse.urlencode({'granularity': 'HOUR', 'breakdown': 'campaign', 'start_time': iso(day0 - datetime.timedelta(days=1)), 'end_time': iso(end), 'fields': 'spend,conversion_purchases'})
         j = self.call('GET', f'{SNAP}/v1/adaccounts/{acc}/stats?{q}')
         t = j['timeseries_stats'][0]
@@ -82,10 +82,7 @@ class Snap:
         return camps, hours, past
     def today(self, cid, day0, now):
         """One campaign's day total asked by itself: the report that shows new orders first."""
-        q = lambda end: urllib.parse.urlencode({'granularity': 'TOTAL', 'start_time': iso(day0), 'end_time': iso(end), 'fields': 'spend,conversion_purchases'})
-        z = self.call('GET', f'{SNAP}/v1/campaigns/{cid}/stats?{q(now.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1))}')['total_stats'][0]['total_stat']['stats']
-        q = q(day0 + datetime.timedelta(days=1)); w = self.call('GET', f'{SNAP}/v1/campaigns/{cid}/stats?{q}')['total_stats'][0]['total_stat']['stats']
-        print('compare', cid[:8], 'to this hour', z.get('conversion_purchases'), 'whole day', w.get('conversion_purchases'))
+        q = urllib.parse.urlencode({'granularity': 'TOTAL', 'start_time': iso(day0), 'end_time': iso(day0 + datetime.timedelta(days=1)), 'fields': 'spend,conversion_purchases'})
         t = self.call('GET', f'{SNAP}/v1/campaigns/{cid}/stats?{q}')['total_stats'][0]
         if t.get('sub_request_status') != 'SUCCESS': raise RuntimeError('campaign total not ready')
         return t['total_stat']['stats'].get('spend', 0) / 1e6, t['total_stat']['stats'].get('conversion_purchases', 0)
@@ -178,7 +175,6 @@ def run(cfg, snap, store, now):
         since = m.get('since', 0) if (mine and live) else hour_of(touched)
         if hour_of(touched) < min(h): since = 0
         if m.get('off'):
-            print('off', cid[:8], m['off'], 'untouched' if mine else 'changed by someone', touched.strftime('%H:%M'), parse(m['at']).strftime('%H:%M'), 'since', since - day_h, m.get('since', 0) - day_h)
             person_on = live and c['status'] == 'ACTIVE'
             if person_on: st['camps'][cid] = m = {}
             else:
@@ -186,7 +182,6 @@ def run(cfg, snap, store, now):
                 try: add_late_orders({cid: h}, {cid: snap.today(cid, day0, now)}, day_h, now_h)
                 except Exception as e: print('late orders not read', cid[:8], str(e)[:100])
                 ok, s, o = G.can_revive(h, day_h, m.get('since', 0), now_h, p)
-                print('revive?', cid[:8], ok, o)
                 if ok:
                     try: good = snap.set_status(cid, 'ACTIVE', 'PAUSED') if live else True
                     except Exception as e: print('could not switch back on', cid[:8], str(e)[:100]); good = False
