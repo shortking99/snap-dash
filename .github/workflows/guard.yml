@@ -1,0 +1,29 @@
+name: loss-guard
+on:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'   # GitHub skips many of these; in practice about every 20 to 40 minutes
+  workflow_run:                          # extra chances: also right after each dashboard refresh
+    workflows: [refresh-dashboard]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: loss-guard
+  cancel-in-progress: false
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q cryptography
+      - run: python3 -m unittest -q test_guard
+      - run: python3 guard.py
+        env:
+          SNAP_CLIENT_ID: ${{ secrets.SNAP_CLIENT_ID }}
+          SNAP_CLIENT_SECRET: ${{ secrets.SNAP_CLIENT_SECRET }}
+          SNAP_REFRESH_TOKEN: ${{ secrets.SNAP_REFRESH_TOKEN }}
+          DASH_KEY: ${{ secrets.DASH_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
