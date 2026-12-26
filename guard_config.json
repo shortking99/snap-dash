@@ -1,5 +1,5 @@
 {
-  "mode": "dry",
+  "mode": "live",
   "_mode": "dry = only writes down what it would do | live = really pauses | off = does nothing",
   "freeze_until": "",
   "_freeze_until": "ISO time, e.g. 2026-12-27T05:00:00+00:00. Until then live behaves like dry.",
