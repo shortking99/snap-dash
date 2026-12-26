@@ -25,7 +25,7 @@ def unseal(t):
     raw = base64.b64decode(t); return _aes(raw[:16]).decrypt(raw[16:28], raw[28:], None)
 
 def add_late_orders(hours, today, day_h, now_h):
-    """Snap's hourly report and its day total are not refreshed together: sometimes one already has an order the other lacks.
+    """Snap's reports are not refreshed together: sometimes one already has an order the other lacks.
     Trust the higher count, and book the extra orders on the current hour."""
     for cid, (_, orders) in today.items():
         h = hours.get(cid, {}); extra = orders - G.total(h, day_h, now_h + 1)[1]
@@ -80,6 +80,13 @@ class Snap:
         add_late_orders(hours, totals(day0, end), hour_of(day0), hour_of(now))
         past = totals(day0 - datetime.timedelta(days=days), day0)
         return camps, hours, past
+    def today(self, cid, day0, now):
+        """One campaign's day total asked by itself: the report that shows new orders first."""
+        end = now.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1)
+        q = urllib.parse.urlencode({'granularity': 'TOTAL', 'start_time': iso(day0), 'end_time': iso(end), 'fields': 'spend,conversion_purchases'})
+        t = self.call('GET', f'{SNAP}/v1/campaigns/{cid}/stats?{q}')['total_stats'][0]
+        if t.get('sub_request_status') != 'SUCCESS': raise RuntimeError('campaign total not ready')
+        return t['total_stat']['stats'].get('spend', 0) / 1e6, t['total_stat']['stats'].get('conversion_purchases', 0)
     def squads(self, cid):
         return [s for s in self.pages(f'/v1/campaigns/{cid}/adsquads', 'adsquads') if s.get('status') == 'ACTIVE']
     def get_campaign(self, cid): return self.call('GET', f'{SNAP}/v1/campaigns/{cid}')['campaigns'][0]['campaign']
@@ -161,14 +168,23 @@ def run(cfg, snap, store, now):
             person_on = live and c['status'] == 'ACTIVE'
             if person_on: st['camps'][cid] = m = {}
             else:
+                if m['off'] not in ('zero', 'one', 'cpa', 'carry') or m.get('revived') or now.hour >= r['revive_before_hour'] or not (mine or not live) or down: continue
+                try: add_late_orders({cid: h}, {cid: snap.today(cid, day0, now)}, day_h, now_h)
+                except Exception as e: print('late orders not read', cid[:8], str(e)[:100])
                 ok, s, o = G.can_revive(h, day_h, m.get('since', 0), now_h, p)
-                if m['off'] in ('zero', 'one', 'cpa', 'carry') and not m.get('revived') and ok and now.hour < r['revive_before_hour'] and (mine or not live) and not down:
-                    good = snap.set_status(cid, 'ACTIVE', 'PAUSED') if live else True
+                if ok:
+                    try: good = snap.set_status(cid, 'ACTIVE', 'PAUSED') if live else True
+                    except Exception as e: print('could not switch back on', cid[:8], str(e)[:100]); good = False
                     note(cid, name, 'late', 'revive', f'late orders: {o} orders, CPA {G.money(s / o)}', good)
                     if good: m.update(off=None, revived=True, at=datetime.datetime.now(TZ).isoformat())
                 continue
         if c['status'] != 'ACTIVE' or not G.total(h, day_h, now_h + 1)[0]: continue
-        rule, act, why = G.decide(h, now_h, day_h, since, p, r, m.get('cut'), G.is_winner(past.get(cid, (0, 0)), p, r))
+        judge = lambda: G.decide(h, now_h, day_h, since, p, r, m.get('cut'), G.is_winner(past.get(cid, (0, 0)), p, r))
+        rule, act, why = judge()
+        if act:  # before touching it, look once more for orders that have just come in
+            try: add_late_orders({cid: h}, {cid: snap.today(cid, day0, now)}, day_h, now_h)
+            except Exception as e: print('not confirmed, left alone', cid[:8], str(e)[:100]); continue
+            rule, act, why = judge()
         if act: todo.append((cid, name, m, since, rule, act, why, G.total(h, day_h, now_h + 1), p))
     todo.sort(key=lambda x: x[7][1] * x[8]['breakeven'] - x[7][0])  # biggest loss first
     pauses = 0

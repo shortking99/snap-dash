@@ -7,10 +7,11 @@ MAIN = list(CFG['accounts'])[0]
 
 class FakeSnap:
     def __init__(self, camps, hours, bid=4.0, broken=(), past=None):
-        self.past = past or {}; self.c, self.hrs, self.bid, self.broken, self.writes = camps, hours, bid, broken, []
+        self.past = past or {}; self.fresh = {}; self.c, self.hrs, self.bid, self.broken, self.writes = camps, hours, bid, broken, []
     def account(self, acc, day0, now, days):
         if acc in self.broken: raise RuntimeError('503')
         return (copy.deepcopy(self.c), self.hrs, self.past) if acc == MAIN else ({}, {}, {})
+    def today(self, cid, day0, now): return self.fresh.get(cid, (0, 0))
     def squads(self, cid): return [{'id': 's', 'bid_micro': int(self.bid * 1e6)}]
     def set_status(self, cid, want, expect):
         if self.c[cid]['status'] != expect: return False
@@ -64,6 +65,9 @@ class Runs(unittest.TestCase):
     def test_winner_gets_more_room(self):
         s, m = FakeSnap({'a': camp(), 'b': camp(), 'g': camp()}, {'a': {H - 1: (9, 0)}, 'b': {H - 1: (9, 0)}, 'g': GOOD}, past={'a': (50, 10)}), FakeStore()
         go(s, m); self.assertEqual(s.writes, [('b', 'PAUSED')])
+    def test_checks_for_new_orders_before_pausing_and_reviving(self):
+        s, m = FakeSnap({'a': camp(), 'b': camp(), 'g': camp()}, {'a': {H - 1: (12, 0)}, 'b': {H - 1: (12, 0)}, 'g': GOOD}), FakeStore(); s.fresh = {'a': (12, 3)}
+        go(s, m); self.assertEqual(s.writes, [('b', 'PAUSED')]); s.fresh['b'] = (12, 3); go(s, m); self.assertEqual(s.writes[-1], ('b', 'ACTIVE'))
     def test_leaves_what_a_person_paused(self):
         s, m = FakeSnap({'a': camp(status='PAUSED'), 'g': camp()}, {'a': {H - 1: (12, 6)}, 'g': GOOD}), FakeStore(); go(s, m); self.assertEqual(s.writes, [])
     def test_person_switches_it_back_on(self):
