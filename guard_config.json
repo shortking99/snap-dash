@@ -1,7 +1,7 @@
 {
   "mode": "live",
   "_mode": "dry = only writes down what it would do | live = really pauses | off = does nothing",
-  "freeze_until": "2026-12-26T16:47:00+00:00",
+  "freeze_until": "",
   "_freeze_until": "ISO time, e.g. 2026-12-27T05:00:00+00:00. Until then live behaves like dry.",
   "never_touch": [],
   "_never_touch": "campaign ids (or their first 8 characters) the guard must leave alone",

@@ -126,6 +126,17 @@ class Store:
         j = json.load(urllib.request.urlopen(urllib.request.Request(self.url, method='PUT', headers=self.h, data=json.dumps(body).encode()), timeout=30))
         self.sha = j['content']['sha']
 
+def sheet_from_log(log, day, mode):
+    """Today's memory per campaign, rebuilt from the log, so that a freeze in the middle of the day does not forget a bid cut or a pause."""
+    camps = {}
+    for x in log:
+        if x['mode'] != mode or not x['ok'] or x['t'][:10] != day: continue
+        m = camps.setdefault(x['id'], {})
+        if x['act'] == 'pause': m.update(off=x['rule'], at=x['t'])
+        elif x['act'] == 'revive': m.update(off=None, revived=True, at=x['t'])
+        elif x['act'] in ('cut', 'watch'): m['cut'] = hour_of(parse(x['t']))
+    return camps
+
 # ---------- one check ----------
 def run(cfg, snap, store, now):
     r = cfg['rules']
@@ -133,9 +144,9 @@ def run(cfg, snap, store, now):
     live = cfg['mode'] == 'live' and not frozen
     st = store.load(); day = str(now.date())
     mode = 'live' if live else 'dry'
-    # A new day, or going from dry to live, starts with a clean sheet: "would have paused" must not count as paused.
-    if st.get('day') != day or st.get('mode') != mode: st.update(day=day, mode=mode, camps={}, spent={})
     log = st.setdefault('log', []); did = []
+    # Dry and live keep separate sheets: "would have paused" must not count as paused.
+    if st.get('day') != day or st.get('mode') != mode: st.update(day=day, mode=mode, camps=sheet_from_log(log, day, mode), spent={})
     def note(cid, name, rule, act, why, ok=True):
         log.append({'t': now.isoformat(timespec='minutes'), 'id': cid, 'n': name, 'rule': rule, 'act': act, 'why': why, 'mode': mode, 'ok': ok})
         did.append(act); print(f'{mode} {act:7}{rule:8}{cid[:8]}{"" if ok else "  NOT CONFIRMED"}')

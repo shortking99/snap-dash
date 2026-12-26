@@ -87,6 +87,10 @@ class Runs(unittest.TestCase):
         go(s, FakeStore(), never_touch=['a']); self.assertEqual(s.writes, [])
     def test_dry_marks_do_not_leak_into_live(self):
         s, m = FakeSnap({'a': camp(), 'g': camp()}, {'a': {H - 1: (12, 0)}, 'g': GOOD}), FakeStore(); go(s, m, 'dry'); go(s, m, 'live'); self.assertEqual(s.writes, [('a', 'PAUSED')])
+    def test_freeze_does_not_forget(self):
+        s, m = FakeSnap({'a': camp(), 'b': camp(), 'g': camp()}, {'a': {H - 9: (20, 12), H - 2: (16, 1)}, 'b': {H - 1: (12, 0)}, 'g': GOOD}), FakeStore()
+        go(s, m); n = list(s.writes); go(s, m, 'dry'); go(s, m); self.assertEqual(s.writes, n); self.assertEqual(sorted(n), [('a', 'bid'), ('b', 'PAUSED')])
+        self.assertEqual(m.s['camps']['b']['off'], 'zero')
     def test_bid_cut_once(self):
         s, m = FakeSnap({'a': camp(), 'g': camp()}, {'a': {H - 9: (20, 12), H - 2: (16, 1)}, 'g': GOOD}), FakeStore(); go(s, m); go(s, m); self.assertEqual(s.writes, [('a', 'bid')])
 if __name__ == '__main__': unittest.main()
