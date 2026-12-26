@@ -24,7 +24,7 @@ c,j=call('GET',f'{B}/campaigns/{CAMP}/ads')
 ad=[y['ad'] for y in j['ads'] if y['ad']['id'].startswith(AD)][0]
 CID=ad['creative_id']
 HL=['زيت الشعر الهندي بالأعشاب','عناية يومية بشعرك','زيت طبيعي لتغذية الشعر','اكتشف زيت الشعر بـ 108 عشبة','للعناية بفروة الرأس','زيت الشعر - اطلب الآن']
-DROP={'id','created_at','updated_at','delivery_status','delivery_status_details','effective_status','packaging_status','semantic_id','shareable','review_status','review_status_details'}
+DROP={'created_at','updated_at','delivery_status','delivery_status_details','effective_status','packaging_status','semantic_id','shareable','review_status','review_status_details'}
 def state():
     a=call('GET',f"{B}/ads/{ad['id']}")[1]['ads'][0]['ad']
     cr=call('GET',f"{B}/creatives/{CID}")[1]['creatives'][0]['creative']
