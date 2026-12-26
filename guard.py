@@ -82,8 +82,10 @@ class Snap:
         return camps, hours, past
     def today(self, cid, day0, now):
         """One campaign's day total asked by itself: the report that shows new orders first."""
-        end = now.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1)
-        q = urllib.parse.urlencode({'granularity': 'TOTAL', 'start_time': iso(day0), 'end_time': iso(end), 'fields': 'spend,conversion_purchases'})
+        q = lambda end: urllib.parse.urlencode({'granularity': 'TOTAL', 'start_time': iso(day0), 'end_time': iso(end), 'fields': 'spend,conversion_purchases'})
+        z = self.call('GET', f'{SNAP}/v1/campaigns/{cid}/stats?{q(now.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1))}')['total_stats'][0]['total_stat']['stats']
+        q = q(day0 + datetime.timedelta(days=1)); w = self.call('GET', f'{SNAP}/v1/campaigns/{cid}/stats?{q}')['total_stats'][0]['total_stat']['stats']
+        print('compare', cid[:8], 'to this hour', z.get('conversion_purchases'), 'whole day', w.get('conversion_purchases'))
         t = self.call('GET', f'{SNAP}/v1/campaigns/{cid}/stats?{q}')['total_stats'][0]
         if t.get('sub_request_status') != 'SUCCESS': raise RuntimeError('campaign total not ready')
         return t['total_stat']['stats'].get('spend', 0) / 1e6, t['total_stat']['stats'].get('conversion_purchases', 0)
@@ -184,6 +186,7 @@ def run(cfg, snap, store, now):
                 try: add_late_orders({cid: h}, {cid: snap.today(cid, day0, now)}, day_h, now_h)
                 except Exception as e: print('late orders not read', cid[:8], str(e)[:100])
                 ok, s, o = G.can_revive(h, day_h, m.get('since', 0), now_h, p)
+                print('revive?', cid[:8], ok, o)
                 if ok:
                     try: good = snap.set_status(cid, 'ACTIVE', 'PAUSED') if live else True
                     except Exception as e: print('could not switch back on', cid[:8], str(e)[:100]); good = False
