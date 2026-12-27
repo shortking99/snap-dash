@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحارس ديال الخسارة</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#fffc00;--k:#141414;--road:#26282b;--red:#e0201b;--ok:#0a8f4c;--bg:#fff;--ink:#141414;--mut:#5c5f64;--rule:#e3e3df;--soft:#f5f5ee}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f4f4ee;--mut:#a9aaa5;--rule:#34353a;--soft:#1f2023;--red:#ff5a52;--ok:#46d28a;--road:#2e3034}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+bdi{font-variant-numeric:tabular-nums;white-space:nowrap}
+header{background:var(--y);color:var(--k);padding:26px 0 30px}
+h1{font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1.25;margin:0 0 6px}
+header p{margin:0;max-width:60ch}
+.now{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px;align-items:center}
+.mode{display:flex;align-items:center;gap:12px;background:var(--k);color:#fff;border-radius:16px;padding:12px 18px;font-weight:600}
+.mode i{width:14px;height:14px;border-radius:50%;background:var(--y);flex:none;animation:beat 1.8s ease-out infinite}
+.mode.live i{background:#35e07f}.mode.late i{background:#ff5a52}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.fact b{display:block;font-weight:800;font-size:24px;line-height:1.3}.fact{font-size:14px}@media(max-width:600px){.now{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}.mode{grid-column:1/-1}.fact{font-size:13px;line-height:1.5}.fact b{font-size:17px}}
+h2{font-weight:800;font-size:clamp(23px,4vw,32px);line-height:1.35;margin:0 0 6px}
+section{padding:36px 0}.sub{color:var(--mut);margin:0 0 18px;max-width:64ch}
+#roads{background:var(--road);color:#fff}#roads .sub{color:#c9cbce}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:start}
+button{font:600 15px Alexandria,Tahoma,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;flex:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+.lane{padding:14px 0 20px;border-bottom:3px dashed #6d7075}.lane:last-child{border:0}
+.lh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lh b{font-weight:600;font-size:17px}.lh span{color:#c9cbce;font-size:14px;text-align:left}
+.tr{position:relative;height:58px;margin-top:8px}
+.car{position:absolute;bottom:0;right:0;width:74px;will-change:transform}.car svg{display:block;width:74px;height:32px}
+.car bdi{display:block;text-align:center;font-weight:800;font-size:16px;line-height:24px;direction:ltr}
+.stop{position:absolute;left:0;bottom:0;display:grid;justify-items:center}
+.stop svg{width:52px;height:58px;display:block}.stop .o{transform-origin:26px 24px;transition:transform .25s}
+.lane.hit .stop .o{transform:scale(1.18)}.lane .o polygon{fill:#7a7d82;transition:fill .2s}.lane.hit .o polygon{fill:#e0201b}
+.lane.go .o circle{fill:#0fae5d}
+.end{font-weight:600;font-size:14px;min-height:24px;opacity:0;transition:opacity .25s;color:#ff9d97}.lane.go .end{color:#6fe3a4}.lane.hit .end,.lane.done .end{opacity:1}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:12px 14px;border-radius:14px;transition:background .3s}
+.steps li.on{background:var(--y);color:var(--k)}.steps li b{display:block;font-weight:600}.steps svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.two{display:grid;gap:36px}@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:56px}}
+.lim{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center}.lim>div{height:18px;border-radius:9px;background:var(--soft);overflow:hidden}.lim i{display:block;height:100%;border-radius:9px;background:var(--ink)}.lim i.hi{background:var(--red)}.lim b{font-weight:800}
+.no{list-style:none;padding:0;margin:0}.no li{padding:11px 0;border-bottom:1px solid var(--rule)}.no li:last-child{border:0}
+#livebox{background:var(--soft)}
+.acc{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:end;margin-bottom:10px}.acc .big{font-weight:800;font-size:clamp(44px,9vw,68px);line-height:1.1}.good{color:var(--ok)}.bad{color:var(--red)}
+.row{padding:12px 0;border-bottom:1px solid var(--rule)}.row:last-child{border:0}.row .n{display:flex;justify-content:space-between;gap:12px;font-size:15px}.row .n span:first-child{overflow-wrap:anywhere;direction:ltr;text-align:right}.row .n b{white-space:nowrap;font-weight:600}
+.bar{height:12px;border-radius:6px;background:var(--rule);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--ok);transform-origin:right;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}.bar i.mid{background:#e39a00}.bar i.hi{background:var(--red)}@keyframes grow{from{transform:scaleX(0)}}
+.row small{color:var(--mut);font-size:13.5px}
+.key{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}.key input{flex:1 1 200px;font:16px Alexandria,Tahoma,sans-serif;min-height:46px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 14px}
+footer{padding:26px 0 44px;color:var(--mut);font-size:14px}footer a{color:inherit}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="w">
+<h1>الحارس ديال الخسارة</h1>
+<p>سكريبت خدام بوحدو فـ GitHub على 4 ديال الحسابات. كيشوف كل كامبين شحال صرفات وشحال جابت، وكيوقف اللي كتخسر. ما كيستهلك والو من Claude.</p>
+<div class="now"><div class="mode" id="mode"><i></i><span id="mt">كنشوف الحالة…</span></div>
+<div class="fact"><b id="f1">…</b>آخر مرة داز</div><div class="fact"><b id="f2">…</b>المرة الجاية تقريبا</div><div class="fact"><b id="f3">…</b><span id="f3t">كامبينات وقفهم اليوم</span></div></div>
+</div></header>
+
+<section id="roads"><div class="w"><div class="top"><div><h2>فين كتوقف كل كامبين</h2><p class="sub">الطوموبيل هي الكامبين، والبلاكة هي الحد ديالها. هادو أمثلة باش تبان القاعدة.</p></div><button id="pp" aria-pressed="false">وقف الحركة</button></div>
+<div id="lanes"></div></div></section>
+
+<section><div class="w two"><div><h2>شنو كيدير فكل دورة</h2><p class="sub">كيدوز كل 17 دقيقة فالمعدل. أطول مرة تعطل فيها كانت 49 دقيقة (تقاسات على 99 دورة، 26 و27 دجنبر).</p>
+<ol class="steps" id="steps">
+<li><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10"/><path d="M25 25l9 9"/></svg><span><b>كيقرا 4 ديال الحسابات</b>الصرف والأوردرز ديال اليوم كامل، بتوقيت السعودية.</span></li>
+<li><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 11v9l6 4"/></svg><span><b>كيتسنى الأوردرز المعطلين</b>الفلوس اللي تصرفو فآخر ساعة ما كيتحاسبوش، حيت سناب كيبين الأوردر معطل. ولكن إلا الكامبين فاتت الحد بـ <bdi id="hs">25%</bdi>، كيوقفها بلا ما يتسنى.</span></li>
+<li><svg viewBox="0 0 40 40"><path d="M20 6v28M8 12h24M8 12l-4 11h9zM32 12l-5 11h9z"/></svg><span><b>كيقارن مع الحد</b>وقبل ما يوقف، كيعاود يسول سناب على ديك الكامبين بوحدها.</span></li>
+<li><svg viewBox="0 0 40 40"><path d="M14 5h12l9 9v12l-9 9H14l-9-9V14z"/><path d="M13 20h14"/></svg><span><b>كيوقف اللي فاتت الحد</b>وإلا جاو أوردرز معطلين ورجعوها مزيانة، كيشعلها مرة وحدة فالنهار.</span></li>
+</ol></div>
+<div><h2>الحد ديال كل منتوج</h2><p class="sub">أغلى ثمن للأوردر من 2 أوردرز لفوق. الهدف ديما: الحساب كامل تحت <bdi>$6</bdi>.</p><div class="lim" id="lim"></div></div></div></section>
+
+<section id="livebox"><div class="w"><h2>دابا فالحسابات ديالك</h2>
+<div id="lock"><p class="sub">الأرقام والسميات مسدودين حيت هاد الصفحة عامة. دخل الساروت ديال الداشبورد (نفس الساروت ديال Snap live) مرة وحدة.</p><form class="key" id="kf"><input id="ki" type="password" autocomplete="off" aria-label="الساروت"><button>حل</button></form><p id="ke" class="bad"></p></div>
+<div id="open" hidden><div class="acc"><span class="big" id="cpa"></span><span id="acct"></span></div>
+<div class="two" style="margin-top:26px"><div><h2>اللي قراب يوقفو</h2><p class="sub">ملي كيعمر الخط، كتوقف.</p><div id="board"></div></div><div><h2>آخر حوايج دار</h2><p class="sub" id="logs"></p><div id="log"></div></div></div></div></div></section>
+
+<section><div class="w"><h2>شنو عمرو ما يدير</h2><ul class="no">
+<li>ما كيشعلش كامبين وقفتيها نتا.</li>
+<li>ما كيزيدش البيدجي ولا البيد، وما كيصاوبش كامبينات. السكايل كيبقى علينا.</li>
+<li>إلا شعلتي نتا كامبين كان وقفها، كيبدا الحساب من جديد من ديك الساعة.</li>
+<li>إلا تصرفو <bdi>$50</bdi> فساعتين بلا حتى أوردر فالحسابات كاملين، ما كيوقف والو وكيكتب إنذار: غالبا المشكل فالستور ولا البيكسل.</li>
+<li>كيوقف الخسارة، ولكن ما كيضمنش بوحدو الحساب تحت <bdi>$6</bdi>. هادي خاصها حتى السكايل على الرابحين.</li>
+</ul></div></section>
+<footer><div class="w">الأوردرز هنا ديال سناب، ماشي ديال الستور. <a href="./">الداشبورد Snap live</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RAW='https://raw.githubusercontent.com/shortking99/snap-dash/';
+const m$=v=>'$'+(Number.isInteger(+v)?+v:(+v).toFixed(2)),d$=v=>`<bdi>${m$(v)}</bdi>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let R={zero_new:8,zero_winner:10,one_order_spend:14,hard_stop:1.25},P={doulab:7,bathroom:7,speaker:6,saroukh:6,steam:6,table:6,chaffat:6,workout:6,oil:6,other:6};
+const AR={doulab:'الدولاب',bathroom:'رف الحمام',speaker:'السبيكر',saroukh:'الصاروخ',steam:'البخار',table:'الطاولة',chaffat:'الشفاط',workout:'التمارين',oil:'الزيت',other:'منتوج آخر'};
+// ---------- the road ----------
+const LANES=()=>[
+ {t:'كامبين جديدة',s:'0 أوردر',to:R.zero_new,end:`${d$(R.zero_new)} بلا حتى أوردر: كتوقف`},
+ {t:'كامبين كانت رابحة من قبل',s:'0 أوردر',to:R.zero_winner,end:`عندها صبر كتر: كتوقف فـ ${d$(R.zero_winner)}`},
+ {t:'كامبين جابت أوردر واحد',s:'1 أوردر',to:R.one_order_spend,end:`${d$(R.one_order_spend)} وباقي أوردر واحد: كتوقف`},
+ {t:'2 أوردرز ولا كتر',s:'ثمن الأوردر',from:3,to:P.oil,end:`الأوردر فات ${d$(P.oil)}: كتوقف`},
+ {t:'الدولاب ورف الحمام',s:'ثمن الأوردر',from:3,to:P.doulab,end:`عندهم ربح كبير: الحد ${d$(P.doulab)}`},
+ {t:'كامبين مزيانة',s:'ثمن الأوردر',from:3.5,to:4.5,go:1,end:`${d$(4.5)} للأوردر: كتبقى خدامة`}];
+const CAR=c=>`<svg viewBox="0 0 74 32" aria-hidden="true"><path d="M4 23c0-6 3-8 10-9l9-9c1-1 3-2 5-2h19c3 0 5 1 7 3l7 8c6 1 9 3 9 8v3H4z" fill="${c}"/><path d="M27 6h9v8H19zM39 6h8c2 0 3 1 4 2l5 6H39z" fill="#26282b"/><circle cx="19" cy="25" r="6.500" fill="#0c0c0c"/><circle cx="19" cy="25" r="2.500" fill="#cfd1d3"/><circle cx="56" cy="25" r="6.500" fill="#0c0c0c"/><circle cx="56" cy="25" r="2.500" fill="#cfd1d3"/></svg>`;
+const SIGN=(l)=>`<svg viewBox="0 0 52 58" aria-hidden="true"><rect x="24" y="40" width="4" height="18" fill="#cfd1d3"/><g class="o">${l.go?'<circle cx="26" cy="24" r="21" fill="#7a7d82" stroke="#fff" stroke-width="3"/>':'<polygon points="17,3 35,3 47,15 47,33 35,45 17,45 5,33 5,15" stroke="#fff" stroke-width="3"/>'}<text x="26" y="30" text-anchor="middle" direction="ltr" fill="#fff" font-family="Alexandria,sans-serif" font-weight="800" font-size="16">${l.go?'OK':m$(l.to)}</text></g></svg>`;
+let L=[],els=[];
+function lanes(){L=LANES();$('lanes').innerHTML=L.map(l=>`<div class="lane${l.go?' go':''}"><div class="lh"><b>${l.t}</b><span>${l.s}</span></div><div class="tr"><div class="car"><bdi></bdi>${CAR(l.go?'#6fe3a4':'#fffc00')}</div><div class="stop">${SIGN(l)}</div></div><div class="end">${l.end}</div></div>`).join('');
+ els=[...document.querySelectorAll('.lane')].map(e=>({e,c:e.querySelector('.car'),n:e.querySelector('.car bdi'),t:e.querySelector('.tr')}));frame(clock)}
+const RUN=3600,LOOP=8200;let clock=calm?RUN*2:0,last=0,play=!calm;
+function frame(ms){els.forEach((x,i)=>{const l=L[i],q=Math.max(0,Math.min(1,((ms%LOOP)-i*260)/RUN)),k=q<.5?2*q*q:1-2*(1-q)*(1-q),w=x.t.clientWidth-74-64,f=l.from||0;
+ x.c.style.transform=`translateX(${-w*k}px)`;x.n.textContent='$'+(f+(l.to-f)*k).toFixed(q<1?1:(l.to%1?2:0));x.e.classList.toggle(l.go?'done':'hit',q>=1)})
+ const s=Math.floor((ms/1900)%4);document.querySelectorAll('#steps li').forEach((e,i)=>e.classList.toggle('on',!calm&&i===s))}
+function tick(t){if(play){clock+=Math.min(60,t-last);frame(clock)}last=t;requestAnimationFrame(tick)}
+const btn=()=>{$('pp').textContent=play?'وقف الحركة':'شعل الحركة';$('pp').setAttribute('aria-pressed',String(!play))};
+$('pp').onclick=()=>{play=!play;btn()};btn();
+const ro=new ResizeObserver(()=>frame(clock));ro.observe($('lanes'));
+function limits(){$('hs').textContent=Math.round((R.hard_stop-1)*100)+'%';const mx=Math.max(...Object.values(P));$('lim').innerHTML=Object.entries(P).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${esc(AR[k]||k)}</span><div><i class="${v>6?'hi':''}" style="width:${v/mx*100}%"></i></div><b>${d$(v)}</b>`).join('')}
+lanes();limits();requestAnimationFrame(tick);
+// The numbers on this page follow the script's own settings file.
+fetch(RAW+'main/guard_config.json?t='+Date.now()).then(r=>r.json()).then(c=>{R=c.rules;P=Object.fromEntries(Object.entries(c.products).map(([k,v])=>[k,+v.line]));lanes();limits()}).catch(()=>{});
+// ---------- what the guard is doing ----------
+const ago=m=>m<1?'دابا':m<60?`هادي ${m} دقيقة`:`هادي ${Math.floor(m/60)} س و${m%60} د`;
+let pub=null;
+function status(){if(!pub)return;const m=Math.max(0,Math.round((Date.now()-new Date(pub.t))/6e4)),late=m>75,live=pub.mode==='live';
+ $('mode').className='mode'+(late?' late':live?' live':'');
+ $('mt').textContent=late?'معطل: ما دازش من كتر من ساعة':live?'خدام: كيوقف بصح':'وضع التجربة: كيكتب شنو كان غادي يدير، وما كيقيس والو';
+ $('f1').textContent=ago(m);$('f2').textContent=late?'ما معروفش':m>=17?'فأي لحظة':`من هنا لـ ${17-m} دقيقة`;
+ $('f3').textContent=pub.paused;$('f3t').textContent=live?'كامبينات وقفهم اليوم':'كامبينات كان غادي يوقف اليوم'}
+async function loadPub(){try{const r=await fetch(RAW+'guard-state/guard-public.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;pub=await r.json();status()}catch(e){if(!pub)$('mt').textContent='ما قدرتش نقرا الحالة دابا'}}
+let key=null;try{key=new URLSearchParams(location.hash.slice(1)).get('k')||localStorage.getItem('snapk')}catch(e){}
+async function dec(b64){const raw=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0)),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(0,16),iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},k,raw.slice(28))))}
+const short=n=>String(n).replace(/\s*-?\s*(sku\s*:?\s*)?SA[0-9A-Z]{6,}\s*\)?/ig,'').replace(/[()]/g,'').replace(/\s+/g,' ').trim()||n;
+const words=(o,s)=>o===0?`صرفات ${d$(s)} بلا أوردر`:o===1?`صرفات ${d$(s)} وجابت أوردر واحد`:`${o} أوردرز، الواحد بـ ${d$((s/o).toFixed(2))}`;
+const did=x=>{const real=x.mode==='live';return x.act==='pause'?(real?'وقفها':'كان غادي يوقفها'):x.act==='revive'?(real?'رجع شعلها':'كان غادي يرجع يشعلها'):x.act==='alert'?'إنذار':x.act==='cut'?(real?'نقص البيد':'كان غادي ينقص البيد'):x.act};
+function show(g){const l=g.last||{},c=l.orders?l.spend/l.orders:null,lim=l.account_cpa||6;
+ $('cpa').innerHTML=c?`<bdi>$${c.toFixed(2)}</bdi>`:'–';$('cpa').className='big '+(c==null?'':c<=lim?'good':'bad');
+ $('acct').innerHTML=`ثمن الأوردر فـ 4 حسابات اليوم، ${c==null?'مازال ما كاين حتى أوردر':c<=lim?'تحت '+d$(lim)+', مزيان':'فوق '+d$(lim)}<br>${d$((l.spend||0).toFixed(2))} صرف، ${esc(l.orders||0)} أوردر عند سناب`;
+ const B=(g.board||[]).slice(0,8);
+ $('board').innerHTML=B.length?B.map(x=>{const q=Math.min(1,x.v/x.lim);return`<div class="row"><div class="n"><span>${esc(short(x.n))}</span><b>${d$(x.v.toFixed(2))} من ${d$(x.lim)}</b></div><div class="bar"><i class="${q>=.9?'hi':q>=.65?'mid':''}" style="width:${q*100}%"></i></div><small>${words(x.o,x.s)}</small></div>`}).join(''):'<p class="sub">غادي تعمر مع الدورة الجاية.</p>';
+ const T=(g.log||[]).slice(-12).reverse();$('logs').textContent=l.mode==='live'?'':'فالتجربة هادشي غير مكتوب، ما تقاس والو.';
+ $('log').innerHTML=T.length?T.map(x=>`<div class="row"><div class="n"><span>${esc(short(x.n))}</span><b class="${x.act==='revive'?'good':x.act==='pause'||x.act==='alert'?'bad':''}">${esc(did(x))}${x.ok?'':' (ما تأكداتش)'}</b></div><small>${x.act==='alert'?'فلوس كيتصرفو بلا حتى أوردر فالحسابات كاملين':x.s!=null?words(x.o,x.s)+(x.lim?`، الحد ${d$(x.lim)}`:''):`<bdi>${esc(x.why)}</bdi>`} · <bdi>${new Date(x.t).toLocaleString('fr-MA',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}</bdi></small></div>`).join(''):'<p class="sub">حتى حاجة لحد دابا.</p>'}
+async function loadKey(){if(!key)return;try{const r=await fetch(RAW+'guard-state/guard.enc?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const g=await dec(await r.text());try{localStorage.setItem('snapk',key)}catch(e){}$('lock').hidden=true;$('open').hidden=false;show(g)}
+ catch(e){if($('open').hidden)$('ke').textContent=e&&e.name==='OperationError'?'الساروت غالط، عاود جرب.':'ما قدرتش نقرا الأرقام دابا، عاود من بعد.'}}
+$('kf').onsubmit=e=>{e.preventDefault();key=$('ki').value.trim();$('ke').textContent='';loadKey()};
+loadPub();loadKey();setInterval(()=>{loadPub();loadKey()},60000);setInterval(status,20000);
+}
+</script></body></html>

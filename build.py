@@ -81,5 +81,5 @@ H = {k: round(v, 2) for k, v in H.items()}
 data = json.dumps({'at': now.isoformat(timespec='seconds'), 'today': str(today), 'yday': str(yday), 'c': C, 't': T, 'y': Y, 'h': H, 'acc': ACC}, ensure_ascii=False).encode()
 os.makedirs('site', exist_ok=True)
 open('site/data.enc', 'w').write(seal(data))
-import shutil; shutil.copy('index.html', 'site/index.html')
+import shutil; shutil.copy('index.html', 'site/index.html'); shutil.copy('guard.html', 'site/guard.html')
 print('ok', sum(not a['err'] for a in ACC), 'of', len(ACC), 'accounts,', len(C), 'campaigns', sum(v[0] for v in T.values()), 'spend today')

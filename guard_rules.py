@@ -29,42 +29,31 @@ def is_winner(past, p, r):
     s, o = past
     return o >= r['winner_orders'] and s / o <= p['breakeven']
 
-def decide(hours, now_h, day_h, since_h, p, r, cut_h=None, winner=False):
-    """What to do with one ACTIVE campaign.
-    now_h: current hour. day_h: first hour of today. since_h: hour the campaign was last switched on by a person (count from there).
-    cut_h: hour of today's bid cut by the guard, if any. winner: see is_winner. p['line']: the highest CPA this product may have.
-    Returns (rule, 'pause' | 'cut' | None, reason)."""
-    start = max(day_h, since_h)
-    s, o = total(hours, start, now_h + 1)
-    kind = 'winner' if winner else 'new or not proven'
-    if o == 0 and s >= r['zero_winner' if winner else 'zero_new']:
-        return 'zero', 'pause', f'{money(s)} spent, 0 orders ({kind})'
-    if o == 1 and s >= r['one_order_spend']:
-        return 'one', 'pause', f'{money(s)} spent, only 1 order'
-    if o >= 2:
-        # From 3 orders up the unfinished hour's spend is left out: its orders may not have arrived yet.
-        judged = total(hours, start, now_h)[0] if o >= 3 else s
-        if judged / o > p['line']:
-            return 'cpa', 'pause', f'{money(s)} spent, {o} orders, CPA {money(judged / o)} over {money(p["line"])}'
-    if o == 0 and s >= r['carry_today_min']:
-        s2, o2 = total(hours, max(day_h - 24, since_h), now_h + 1)
-        if o2 == 0 and s2 >= r['carry_spend']:
-            return 'carry', 'pause', f'{money(s2)} spent yesterday and today, 0 orders'
-    if cut_h is not None:
-        s3, _ = total(hours, max(cut_h + 1, start), now_h); o3 = total(hours, cut_h, now_h + 1)[1]
-        if s3 >= r['after_cut_spend'] and (o3 == 0 or s3 / o3 > p['line']):
-            return 'cold2', 'pause', f'{money(s3)} and {o3} orders since the bid cut, still over {money(p["line"])}'
-        return None, None, ''
-    w = max(now_h - r['cold_hours'], since_h)
-    s4 = total(hours, w, now_h)[0]; o4 = total(hours, w, now_h + 1)[1]
-    if s4 >= r['cold_spend'] and (o4 == 0 or s4 / o4 > p['line']):
-        return 'cold', 'cut', f'last {now_h - w}h: {money(s4)}, {o4} orders, over {money(p["line"])}'
-    return None, None, ''
+def settled(hours, a, now_h, minute):
+    """Spend from hour a that is at least one hour old. Snap shows an order up to an hour late, so newer spend cannot be judged yet."""
+    last = hours.get(now_h - 1, (0, 0))[0] if now_h - 1 >= a else 0
+    return total(hours, a, now_h - 1)[0] + last * minute / 60
 
-def can_revive(hours, day_h, since_h, now_h, p):
-    """A campaign the guard paused today: did late orders bring it back under its line?"""
-    s, o = total(hours, max(day_h, since_h), now_h + 1)
-    return bool(o) and s / o <= p['line'], s, o
+def gauge(hours, now_h, minute, day_h, since_h, p, r, winner=False):
+    """Today's position of one campaign against the one rule that applies to it now.
+    since_h: hour the campaign was last switched on by a person (count from there). p['line']: the highest CPA it may have.
+    Returns (rule, spend, orders, settled value, value now, limit). The value is dollars for 0 and 1 order, CPA from 2 orders up."""
+    start = max(day_h, since_h)
+    s, o = total(hours, start, now_h + 1); old = settled(hours, start, now_h, minute)
+    if o == 0: return 'zero', s, o, old, s, r['zero_winner' if winner else 'zero_new']
+    if o == 1: return 'one', s, o, old, s, r['one_order_spend']
+    return 'cpa', s, o, old / o, s / o, p['line']
+
+def decide(hours, now_h, minute, day_h, since_h, p, r, winner=False):
+    """What to do with one ACTIVE campaign: (rule, 'pause' | None, reason).
+    The limit is held against settled spend. A campaign that runs far past it (hard_stop times the limit) is stopped without waiting."""
+    rule, s, o, old, now, lim = gauge(hours, now_h, minute, day_h, since_h, p, r, winner)
+    over = old > lim if rule == 'cpa' else old >= lim
+    if not over and now < lim * r['hard_stop']: return None, None, ''
+    if rule == 'zero': why = f'{money(s)} spent, 0 orders, limit {money(lim)} ({"winner" if winner else "new or not proven"})'
+    elif rule == 'one': why = f'{money(s)} spent, only 1 order, limit {money(lim)}'
+    else: why = f'{money(s)} spent, {o} orders, CPA {money(s / o)}, limit {money(lim)}'
+    return rule, 'pause', why
 
 def tracking_down(all_hours, now_h, r):
     """Money going out in every account but not one order: more likely broken tracking or a store that is down than bad ads."""

@@ -1,7 +1,7 @@
 name: loss-guard
 on:
   schedule:
-    - cron: '4,14,24,34,44,54 * * * *'   # GitHub skips many of these; in practice about every 20 to 40 minutes
+    - cron: '4,14,24,34,44,54 * * * *'   # GitHub skips many of these; measured Dec 26-27: every 17 minutes on average, longest gap 49
   workflow_run:                          # extra chances: also right after each dashboard refresh
     workflows: [refresh-dashboard]
     types: [completed]
