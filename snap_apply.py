@@ -19,6 +19,27 @@ def call(m, url, body=None):
 B = 'https://adsapi.snapchat.com/v1'
 ops = json.load(open(sys.argv[1]))
 for op in ops:
+    if op['type'] == 'cut_all':
+        n_ok = n_fail = n_skip = 0
+        for acc in op['accounts']:
+            c, j = call('GET', f"{B}/adaccounts/{acc}/campaigns?limit=1000")
+            camps = [x['campaign'] for x in j.get('campaigns', [])] if c == 200 else []
+            for cp in camps:
+                if cp['status'] != 'ACTIVE': continue
+                c, j = call('GET', f"{B}/campaigns/{cp['id']}/adsquads?limit=1000")
+                if c != 200: print('ERR squads', cp['id'][:8], c); continue
+                for sq in [x['adsquad'] for x in j.get('adsquads', [])]:
+                    ds = sq.get('delivery_status') or []
+                    if sq['status'] != 'ACTIVE': continue
+                    if 'VALID' not in ds: n_skip += 1; continue
+                    old = sq['bid_micro']; new = old - op['cut_micro']
+                    sq['bid_micro'] = new
+                    c2, j2 = call('PUT', f"{B}/campaigns/{cp['id']}/adsquads", {'adsquads': [sq]})
+                    ok = c2 == 200 and j2['adsquads'][0]['sub_request_status'] == 'SUCCESS'
+                    n_ok += ok; n_fail += (not ok)
+                    print('CUT', cp['id'][:8], sq['id'][:8], old/1e6, '->', new/1e6, 'OK' if ok else ('FAIL %s' % str(j2)[:200]))
+        print('CUT_SUMMARY ok', n_ok, 'fail', n_fail, 'skipped_no_active_ads', n_skip)
+        continue
     if op['type'] == 'ad_info':
         c, j = call('GET', f"{B}/ads/{op['id']}"); a = j['ads'][0]['ad'] if c == 200 else {}
         print('AD', op['id'][:8], {k: a.get(k) for k in ('status','review_status','review_status_details','delivery_status')}); continue
