@@ -1,0 +1,86 @@
+[
+ {
+  "product": "steam 3",
+  "template_campaign": "43d15693-3dd6-4e65-aae1-209bd229cc69",
+  "template_squad": "4f6437b6-13e4-477d-b552-c9a7018c12ab",
+  "template_ad": "8100b97f-6e15-4ac3-807b-189736e55799",
+  "name": "remix - steam 3 - target - SA030107TAG799 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "dir": "vids3",
+  "videos": [
+   [
+    "steam3_hookC",
+    "souqlak_steam3_hookC.mp4"
+   ],
+   [
+    "steam3_hookD",
+    "souqlak_steam3_hookD.mp4"
+   ],
+   [
+    "steam3_hookE",
+    "souqlak_steam3_hookE.mp4"
+   ],
+   [
+    "steam3_hookF",
+    "souqlak_steam3_hookF.mp4"
+   ]
+  ]
+ },
+ {
+  "product": "steam 1",
+  "template_campaign": "43d15693-3dd6-4e65-aae1-209bd229cc69",
+  "template_squad": "4f6437b6-13e4-477d-b552-c9a7018c12ab",
+  "template_ad": "8100b97f-6e15-4ac3-807b-189736e55799",
+  "name": "remix - steam 1 - target - SA030107TAG799 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "dir": "vids3",
+  "videos": [
+   [
+    "steam1_hookC",
+    "souqlak_steam1_hookC.mp4"
+   ],
+   [
+    "steam1_hookD",
+    "souqlak_steam1_hookD.mp4"
+   ],
+   [
+    "steam1_hookE",
+    "souqlak_steam1_hookE.mp4"
+   ],
+   [
+    "steam1_hookF",
+    "souqlak_steam1_hookF.mp4"
+   ]
+  ]
+ },
+ {
+  "product": "rocket 3",
+  "template_campaign": "9202f283-0ff0-4444-bded-790bf3c4335c",
+  "template_squad": "91f4c01a-777b-4c20-8d60-d43438c72eda",
+  "template_ad": "9e468ffc-d7d4-43c0-9313-fac03c458fb5",
+  "name": "remix - rocket 3 - target - SA050402SZ0099 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 40000000,
+  "dir": "vids3",
+  "videos": [
+   [
+    "rocket3_hookA",
+    "souqlak_rocket3_hookA.mp4"
+   ],
+   [
+    "rocket3_hookB",
+    "souqlak_rocket3_hookB.mp4"
+   ],
+   [
+    "rocket3_hookC",
+    "souqlak_rocket3_hookC.mp4"
+   ],
+   [
+    "rocket3_hookD",
+    "souqlak_rocket3_hookD.mp4"
+   ]
+  ]
+ }
+]

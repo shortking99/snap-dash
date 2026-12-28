@@ -97,7 +97,12 @@ ALL = json.load(open(sys.argv[1]))
 for i, spec0 in enumerate(ALL):
     ads = []
     for nm, fn in spec0['videos']:
-        data = urllib.request.urlopen('https://raw.githubusercontent.com/shortking99/snap-dash/remix-vids/' + spec0.get('dir','vids2') + '/' + fn, timeout=300).read(); print('downloaded', fn, len(data))
+        data = None
+        for _t in range(8):
+            try: data = urllib.request.urlopen('https://raw.githubusercontent.com/shortking99/snap-dash/remix-vids/' + spec0.get('dir','vids2') + '/' + fn, timeout=300).read(); break
+            except Exception as e: print('download retry', fn, e); time.sleep(15 * (_t + 1))
+        if data is None: continue
+        print('downloaded', fn, len(data))
         c, j = call('POST', f'{B}/adaccounts/{A}/media', {'media': [{'name': spec0['product'] + ' ' + nm + ' remix', 'type': 'VIDEO', 'ad_account_id': A}]})
         try: mid = j['media'][0]['media']['id']
         except Exception: print('MEDIA CREATE FAIL', nm, c, j); continue
