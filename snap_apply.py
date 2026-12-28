@@ -40,6 +40,13 @@ for op in ops:
                     print('CUT', cp['id'][:8], sq['id'][:8], old/1e6, '->', new/1e6, 'OK' if ok else ('FAIL %s' % str(j2)[:200]))
         print('CUT_SUMMARY ok', n_ok, 'fail', n_fail, 'skipped_no_active_ads', n_skip)
         continue
+    if op['type'] == 'delete_campaign':
+        c, j = call('GET', f"{B}/campaigns/{op['id']}")
+        if c != 200: print('DEL', op['id'][:8], 'GET', c); continue
+        o = j['campaigns'][0]['campaign']
+        if o['status'] != 'PAUSED': print('DEL', op['id'][:8], 'skip not paused', o['status']); continue
+        c, j = call('DELETE', f"{B}/campaigns/{op['id']}")
+        print('DEL', op['id'][:8], o['name'][:30], c, ('OK' if c == 200 else str(j)[:150])); continue
     if op['type'] == 'ad_info':
         c, j = call('GET', f"{B}/ads/{op['id']}"); a = j['ads'][0]['ad'] if c == 200 else {}
         print('AD', op['id'][:8], {k: a.get(k) for k in ('status','review_status','review_status_details','delivery_status')}); continue
