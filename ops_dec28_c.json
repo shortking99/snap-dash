@@ -1,0 +1,6 @@
+[{"type":"campaign","id":"babce95f-0f2e-31d2-a54d-665236847ef9","status":"PAUSED"},
+{"type":"campaign","id":"edf487cb-370b-3c0a-8863-a3539f580d65","status":"PAUSED"},
+{"type":"squad","id":"86e66cae-a242-3c0f-a27a-102e0f35c760","delta_micro":500000,"expect_old":3350000},
+{"type":"squad","id":"2adbcbc8-e10f-3162-a1b6-0f9ddaa9a518","delta_micro":500000,"expect_old":6200000},
+{"type":"squad","id":"bc07a959-c9b0-36fd-89b9-936414720b0f","delta_micro":400000,"expect_old":4200000},
+{"type":"squad","id":"94fbc82c-7866-4990-a227-64a1113473d6","delta_micro":500000,"expect_old":3650000}]
