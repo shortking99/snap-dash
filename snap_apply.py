@@ -47,6 +47,22 @@ for op in ops:
         if o['status'] != 'PAUSED': print('DEL', op['id'][:8], 'skip not paused', o['status']); continue
         c, j = call('DELETE', f"{B}/campaigns/{op['id']}")
         print('DEL', op['id'][:8], o['name'][:30], c, ('OK' if c == 200 else str(j)[:150])); continue
+    if op['type'] == 'raise_campaigns':
+        n_ok = n_fail = n_skip = 0
+        for cid in op['ids']:
+            c, j = call('GET', f"{B}/campaigns/{cid}/adsquads?limit=1000")
+            if c != 200: print('ERR squads', cid[:8], c); continue
+            for sq in [x['adsquad'] for x in j.get('adsquads', [])]:
+                ds = sq.get('delivery_status') or []
+                if sq['status'] != 'ACTIVE' or 'INVALID_AD_SQUAD_HAS_NO_ACTIVE_ADS' in ds: n_skip += 1; continue
+                old = sq['bid_micro']; new = old + op['delta_micro']
+                sq['bid_micro'] = new
+                c2, j2 = call('PUT', f"{B}/campaigns/{cid}/adsquads", {'adsquads': [sq]})
+                ok = c2 == 200 and j2['adsquads'][0]['sub_request_status'] == 'SUCCESS'
+                n_ok += ok; n_fail += (not ok)
+                print('RAISE', cid[:8], sq['id'][:8], old/1e6, '->', new/1e6, 'OK' if ok else ('FAIL %s' % str(j2)[:200]))
+        print('RAISE_SUMMARY ok', n_ok, 'fail', n_fail, 'skipped', n_skip)
+        continue
     if op['type'] == 'ad_info':
         c, j = call('GET', f"{B}/ads/{op['id']}"); a = j['ads'][0]['ad'] if c == 200 else {}
         print('AD', op['id'][:8], {k: a.get(k) for k in ('status','review_status','review_status_details','delivery_status')}); continue
