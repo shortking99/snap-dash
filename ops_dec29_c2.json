@@ -1,0 +1,3 @@
+[{"type":"campaign","id":"ac3f54fc-c1d9-3311-a888-7923dcc7618f","status":"PAUSED"},
+{"type":"squad","id":"20951c3e-a2d9-37f8-b540-c9ad50febf4f","delta_micro":300000,"expect_old":3850000},
+{"type":"squad","id":"08033d52-e94f-414b-b259-bdbc5ea6c3df","delta_micro":350000,"expect_old":3900000}]
