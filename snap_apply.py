@@ -40,6 +40,28 @@ for op in ops:
                     print('CUT', cp['id'][:8], sq['id'][:8], old/1e6, '->', new/1e6, 'OK' if ok else ('FAIL %s' % str(j2)[:200]))
         print('CUT_SUMMARY ok', n_ok, 'fail', n_fail, 'skipped_no_active_ads', n_skip)
         continue
+    if op['type'] == 'budget_pct_all':
+        n_ok = n_fail = n_skip = 0
+        for acc in op['accounts']:
+            c, j = call('GET', f"{B}/adaccounts/{acc}/campaigns?limit=1000")
+            camps = [x['campaign'] for x in j.get('campaigns', [])] if c == 200 else []
+            for cp in camps:
+                if cp['status'] != 'ACTIVE': continue
+                c, j = call('GET', f"{B}/campaigns/{cp['id']}/adsquads?limit=1000")
+                if c != 200: print('ERR squads', cp['id'][:8], c); continue
+                for sq in [x['adsquad'] for x in j.get('adsquads', [])]:
+                    ds = sq.get('delivery_status') or []
+                    if sq['status'] != 'ACTIVE': continue
+                    if 'VALID' not in ds: n_skip += 1; continue
+                    old = sq['daily_budget_micro']; new = max(int(round(old * op['factor'] / 10000)) * 10000, 20000000)
+                    if new == old: n_skip += 1; continue
+                    sq['daily_budget_micro'] = new
+                    c2, j2 = call('PUT', f"{B}/campaigns/{cp['id']}/adsquads", {'adsquads': [sq]})
+                    ok = c2 == 200 and j2['adsquads'][0]['sub_request_status'] == 'SUCCESS'
+                    n_ok += ok; n_fail += (not ok)
+                    print('BUD', cp['id'][:8], sq['id'][:8], old/1e6, '->', new/1e6, 'OK' if ok else ('FAIL %s' % str(j2)[:200]))
+        print('BUD_SUMMARY ok', n_ok, 'fail', n_fail, 'skipped', n_skip)
+        continue
     if op['type'] == 'delete_campaign':
         c, j = call('GET', f"{B}/campaigns/{op['id']}")
         if c != 200: print('DEL', op['id'][:8], 'GET', c); continue
