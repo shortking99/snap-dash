@@ -20,6 +20,16 @@ B = 'https://adsapi.snapchat.com/v1'
 import time
 ITEMS=json.load(open(sys.argv[1]))
 DROP={'created_at','updated_at','delivery_status','delivery_status_details','effective_status','packaging_status','semantic_id','shareable','review_status','review_status_details'}
+if isinstance(ITEMS, dict):
+  for CAMP, hls in ITEMS['set'].items():
+    c,j=call('GET',f'{B}/campaigns/{CAMP}/ads')
+    for y in j['ads']:
+        ad=y['ad']; n_=int(ad['name'].split(' new ')[1].split()[0])
+        cr=call('GET',f"{B}/creatives/{ad['creative_id']}")[1]['creatives'][0]['creative']
+        old=cr.get('headline'); n={k:v for k,v in cr.items() if k not in DROP and v is not None}; n['headline']=hls[n_-1]
+        c2,j2=call('PUT',f"{B}/adaccounts/{cr['ad_account_id']}/creatives",{'creatives':[n]})
+        print('SET',ad['name'],'|',old,'->',hls[n_-1],'|',c2,str(j2)[:120] if c2!=200 else 'ok',flush=True)
+  ITEMS=[]
 for it in ITEMS:
   AD=it['ad']; CAMP=it['campaign']; HL=it['headlines']
   c,j=call('GET',f'{B}/campaigns/{CAMP}/ads')
