@@ -62,6 +62,23 @@ for op in ops:
                     print('BUD', cp['id'][:8], sq['id'][:8], old/1e6, '->', new/1e6, 'OK' if ok else ('FAIL %s' % str(j2)[:200]))
         print('BUD_SUMMARY ok', n_ok, 'fail', n_fail, 'skipped', n_skip)
         continue
+    if op['type'] == 'boost_campaigns':
+        n_ok = n_fail = 0
+        for cid in op['ids']:
+            c, j = call('GET', f"{B}/campaigns/{cid}/adsquads?limit=1000")
+            if c != 200: print('ERR squads', cid[:8], c); continue
+            for sq in [x['adsquad'] for x in j.get('adsquads', [])]:
+                ds = sq.get('delivery_status') or []
+                if sq['status'] != 'ACTIVE' or 'VALID' not in ds: continue
+                ob, obud = sq['bid_micro'], sq['daily_budget_micro']
+                sq['bid_micro'] = ob + op.get('delta_micro', 0)
+                sq['daily_budget_micro'] = int(round(obud * op.get('budget_factor', 1) / 10000)) * 10000
+                c2, j2 = call('PUT', f"{B}/campaigns/{cid}/adsquads", {'adsquads': [sq]})
+                ok = c2 == 200 and j2['adsquads'][0]['sub_request_status'] == 'SUCCESS'
+                n_ok += ok; n_fail += (not ok)
+                print('BOOST', cid[:8], sq['id'][:8], 'bid', ob/1e6, '->', sq['bid_micro']/1e6, 'bud', obud/1e6, '->', sq['daily_budget_micro']/1e6, 'OK' if ok else ('FAIL %s' % str(j2)[:200]))
+        print('BOOST_SUMMARY ok', n_ok, 'fail', n_fail)
+        continue
     if op['type'] == 'delete_campaign':
         c, j = call('GET', f"{B}/campaigns/{op['id']}")
         if c != 200: print('DEL', op['id'][:8], 'GET', c); continue
