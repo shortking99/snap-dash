@@ -17,9 +17,11 @@ def call(m, url, body=None):
     try: return 200, json.load(urllib.request.urlopen(req, timeout=60))
     except urllib.error.HTTPError as e: return e.code, e.read().decode()[:1200]
 B = 'https://adsapi.snapchat.com/v1'
-CAMP='093e9bd7-abe5-4837-9598-410b87decb7e'
-c,j=call('GET',f'{B}/campaigns/{CAMP}/ads')
-print(c, str(j)[:300] if c!=200 else '')
-for y in (j.get('ads',[]) if c==200 else []):
-    a=y['ad']; c2,j2=call('GET',f"{B}/creatives/{a['creative_id']}"); cr=j2['creatives'][0]['creative'] if c2==200 else {}
-    print('AD',a['name'],a['id'][:8],a['status'],'ad_review',a.get('review_status'),a.get('review_status_reasons'),'| cr',cr.get('review_status'),cr.get('review_status_details'),'| headline',cr.get('headline'),flush=True)
+for CAMP in json.load(open(sys.argv[1]))['campaigns']:
+  print('CAMPAIGN',CAMP)
+  c,j=call('GET',f'{B}/campaigns/{CAMP}/ads')
+  print(c, str(j)[:300] if c!=200 else '')
+  for y in (j.get('ads',[]) if c==200 else []):
+      a=y['ad']; c2,j2=call('GET',f"{B}/creatives/{a['creative_id']}"); cr=j2['creatives'][0]['creative'] if c2==200 else {}
+      print('AD',a['name'],a['id'][:8],a['status'],'ad_review',a.get('review_status'),a.get('review_status_reasons'),'| cr',cr.get('review_status'),cr.get('review_status_details'),'| headline',cr.get('headline'),flush=True)
+  
