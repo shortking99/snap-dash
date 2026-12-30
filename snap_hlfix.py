@@ -18,18 +18,19 @@ def call(m, url, body=None):
     except urllib.error.HTTPError as e: return e.code, e.read().decode()[:1200]
 B = 'https://adsapi.snapchat.com/v1'
 import time
-AD='f80860bb'
-CAMP='093e9bd7-abe5-4837-9598-410b87decb7e'
-c,j=call('GET',f'{B}/campaigns/{CAMP}/ads')
-ad=[y['ad'] for y in j['ads'] if y['ad']['id'].startswith(AD)][0]
-CID=ad['creative_id']
-HL=['زيت الشعر الهندي بالأعشاب','عناية يومية بشعرك','زيت طبيعي لتغذية الشعر','اكتشف زيت الشعر بـ 108 عشبة','للعناية بفروة الرأس','زيت الشعر - اطلب الآن']
+ITEMS=json.load(open(sys.argv[1]))
 DROP={'created_at','updated_at','delivery_status','delivery_status_details','effective_status','packaging_status','semantic_id','shareable','review_status','review_status_details'}
-def state():
+for it in ITEMS:
+  AD=it['ad']; CAMP=it['campaign']; HL=it['headlines']
+  c,j=call('GET',f'{B}/campaigns/{CAMP}/ads')
+  ad=[y['ad'] for y in j['ads'] if y['ad']['id'].startswith(AD)][0]
+  CID=ad['creative_id']
+  def state():
     a=call('GET',f"{B}/ads/{ad['id']}")[1]['ads'][0]['ad']
     cr=call('GET',f"{B}/creatives/{CID}")[1]['creatives'][0]['creative']
     return a.get('review_status'),a.get('review_status_reasons'),cr
-for h in HL:
+  print('ITEM',ad['name'],flush=True)
+  for h in HL:
     rs,rr,cr=state()
     print('current',rs,cr.get('headline'),flush=True)
     if rs=='APPROVED': print('APPROVED'); break
