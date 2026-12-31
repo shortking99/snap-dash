@@ -43,7 +43,7 @@ for it in ITEMS:
   for h in HL:
     rs,rr,cr=state()
     print('current',rs,cr.get('headline'),flush=True)
-    if rs=='APPROVED': print('APPROVED'); break
+    if rs=='APPROVED' and not (it.get('force') and h==HL[0]): print('APPROVED'); break
     if rs=='REJECTED' or cr.get('review_status')=='DISAPPROVED' or h==HL[0]:
         n={k:v for k,v in cr.items() if k not in DROP and v is not None}; n['headline']=h
         c,j=call('PUT',f"{B}/adaccounts/{cr['ad_account_id']}/creatives",{'creatives':[n]}); print('PUT headline',h,c,str(j)[:300],flush=True)
