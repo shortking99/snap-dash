@@ -52,6 +52,17 @@ for op in ops:
             c3, j3 = call('GET', f"{B}/adsquads/{sid}"); r = j3['adsquads'][0]['adsquad'] if c3 == 200 else {}
             print(line, 'ok' if ok else 'FAIL ' + str(j2)[:200], 'now', r.get('bid_micro'), r.get('daily_budget_micro'), r.get('status'))
         continue
+    if op['type'] == 'diag':
+        c, j = call('GET', f"{B}/campaigns/{op['campaign']}"); o = j['campaigns'][0]['campaign'] if c == 200 else {}
+        print('DIAG campaign', {k: o.get(k) for k in ('status','delivery_status','start_time','end_time','daily_budget_micro','lifetime_spend_cap_micro')})
+        c, j = call('GET', f"{B}/adsquads/{op['squad']}"); o = j['adsquads'][0]['adsquad'] if c == 200 else {}
+        print('DIAG squad', {k: o.get(k) for k in ('status','delivery_status','start_time','end_time','bid_strategy','daily_budget_micro','lifetime_budget_micro','optimization_goal','billing_event','placement_v2')})
+        c, j = call('GET', f"{B}/campaigns/{op['campaign']}/ads?limit=1000")
+        for x in (j.get('ads', []) if c == 200 else []):
+            a = x['ad']; print('DIAG ad', a['id'][:8], a.get('name'), a.get('status'), a.get('review_status'), a.get('review_status_details'), a.get('delivery_status'))
+        c, j = call('GET', f"{B}/adaccounts/{op['account']}"); o = j['adaccounts'][0]['adaccount'] if c == 200 else {}
+        print('DIAG account', {k: o.get(k) for k in ('status','currency','funding_source_ids','advertiser','billing_type','test','regulations')})
+        continue
     if op['type'] == 'show_squads':
         for sid in op['ids']:
             c, j = call('GET', f"{B}/adsquads/{sid}")
