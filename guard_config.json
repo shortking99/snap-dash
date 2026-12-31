@@ -33,7 +33,7 @@
         "doulab"
       ],
       "breakeven": 9.7,
-      "line": 7.5
+      "line": 7.7
     },
     "bathroom": {
       "sku": [
@@ -44,7 +44,7 @@
         "shelf"
       ],
       "breakeven": 9.05,
-      "line": 7
+      "line": 7.2
     },
     "speaker": {
       "sku": [
@@ -55,7 +55,7 @@
         "quran"
       ],
       "breakeven": 5.0,
-      "line": 5.0
+      "line": 5.2
     },
     "saroukh": {
       "sku": [
@@ -66,7 +66,7 @@
         "rocket"
       ],
       "breakeven": 6.6,
-      "line": 6.4
+      "line": 6.6
     },
     "steam": {
       "sku": [
@@ -76,7 +76,7 @@
         "steam"
       ],
       "breakeven": 5.4,
-      "line": 5.4
+      "line": 5.6
     },
     "table": {
       "sku": [
@@ -86,7 +86,7 @@
         "table"
       ],
       "breakeven": 5.45,
-      "line": 5.45
+      "line": 5.65
     },
     "chaffat": {
       "sku": [
@@ -96,7 +96,7 @@
         "chaffat"
       ],
       "breakeven": 5.36,
-      "line": 6
+      "line": 6.2
     },
     "workout": {
       "sku": [
@@ -106,7 +106,7 @@
         "workout"
       ],
       "breakeven": 5.1,
-      "line": 5.1
+      "line": 5.3
     },
     "oil": {
       "sku": [
@@ -116,7 +116,7 @@
         "oil"
       ],
       "breakeven": 5.4,
-      "line": 5.4
+      "line": 5.6
     },
     "fan": {
       "sku": [
@@ -127,7 +127,7 @@
         "kawaya"
       ],
       "breakeven": 6.0,
-      "line": 6.0
+      "line": 6.2
     },
     "layer": {
       "sku": [
@@ -137,7 +137,7 @@
         "layer"
       ],
       "breakeven": 4.95,
-      "line": 4.95
+      "line": 5.15
     },
     "other": {
       "sku": [],
@@ -146,5 +146,5 @@
       "line": 6
     }
   },
-  "_products": "line = highest CPA allowed from 2 orders up. User Dec 31 20:39: doulab 7.5, bathroom 7, saroukh 6.4, all others = their breakeven. chaffat 3-inch: user stops it himself, guard config unchanged for it."
+  "_products": "line = highest CPA allowed from 2 orders up. User Dec 31 20:39: doulab 7.5, bathroom 7, saroukh 6.4, all others = their breakeven. chaffat 3-inch: user stops it himself, guard config unchanged for it. Lines include +0.20 tolerance (user Dec 31 21:15: up to 0.10-0.20 over the stop line is OK). Base lines: doulab 7.5, bathroom 7, saroukh 6.4, others breakeven."
 }
