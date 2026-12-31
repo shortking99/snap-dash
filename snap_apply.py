@@ -36,6 +36,22 @@ for op in ops:
             c3, j3 = call('GET', f"{B}/ads/{aid}")
             print('ADSET', aid[:8], old, '->', op['status'], 'ok' if ok else ('FAIL ' + str(j2)[:200]), 'now', j3['ads'][0]['ad']['status'] if c3 == 200 else '?')
         continue
+    if op['type'] == 'bid_budget':
+        for sid in op['ids']:
+            c, j = call('GET', f"{B}/adsquads/{sid}")
+            if c != 200: print('BB_ERR', sid[:8], c); continue
+            o = j['adsquads'][0]['adsquad']; st = o.get('bid_strategy')
+            tgt = {'LOWEST_COST_WITH_MAX_BID': (5500000, 55000000), 'TARGET_COST': (3900000, 78000000)}.get(st)
+            ob, obu = o.get('bid_micro'), o.get('daily_budget_micro')
+            if not tgt: print('BB_SKIP', sid, st, ob, obu, o.get('name')); continue
+            line = f"BB {sid} {st} bid {ob/1e6}->{tgt[0]/1e6} budget {obu/1e6}->{tgt[1]/1e6} {o.get('campaign_id','')[:8]} {o.get('name','')[:30]}"
+            if op.get('dry'): print(line, 'DRY'); continue
+            o['bid_micro'], o['daily_budget_micro'] = tgt
+            c2, j2 = call('PUT', f"{B}/campaigns/{o['campaign_id']}/adsquads", {'adsquads': [o]})
+            ok = c2 == 200 and j2['adsquads'][0]['sub_request_status'] == 'SUCCESS'
+            c3, j3 = call('GET', f"{B}/adsquads/{sid}"); r = j3['adsquads'][0]['adsquad'] if c3 == 200 else {}
+            print(line, 'ok' if ok else 'FAIL ' + str(j2)[:200], 'now', r.get('bid_micro'), r.get('daily_budget_micro'), r.get('status'))
+        continue
     if op['type'] == 'show_squads':
         for sid in op['ids']:
             c, j = call('GET', f"{B}/adsquads/{sid}")
