@@ -19,6 +19,12 @@ def call(m, url, body=None):
 B = 'https://adsapi.snapchat.com/v1'
 ops = json.load(open(sys.argv[1]))
 for op in ops:
+    if op['type'] == 'show_squads':
+        for sid in op['ids']:
+            c, j = call('GET', f"{B}/adsquads/{sid}")
+            o = j['adsquads'][0]['adsquad'] if c == 200 else {}
+            print('SHOW', sid[:8], o.get('bid_strategy'), o.get('bid_micro'), o.get('status'), o.get('delivery_status'))
+        continue
     if op['type'] == 'raise_tc_all':
         n_ok = n_fail = n_skip = 0
         from collections import Counter
