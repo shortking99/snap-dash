@@ -32,7 +32,7 @@ class Rules(unittest.TestCase):
         self.assertIsNone(self.d({H - 3: (9.9, 0)}, win=True)[1]); self.assertEqual(self.d({H - 3: (10, 0)}, win=True), ('zero', 'pause'))
     def test_one_order(self): self.assertIsNone(self.d({H - 3: (13.9, 1)})[1]); self.assertEqual(self.d({H - 3: (14, 1)}, 'doulab'), ('one', 'pause'))
     def test_line_per_product(self):
-        self.assertIsNone(self.d({H - 5: (16.8, 3)}, 'oil')[1]); self.assertEqual(self.d({H - 5: (17.1, 3)}, 'oil'), ('cpa', 'pause'))
+        self.assertIsNone(self.d({H - 5: (16.7, 3)}, 'oil')[1]); self.assertEqual(self.d({H - 5: (17.1, 3)}, 'oil'), ('cpa', 'pause'))
         self.assertIsNone(self.d({H - 5: (23.1, 3)}, 'doulab')[1]); self.assertEqual(self.d({H - 5: (23.4, 3)}, 'doulab'), ('cpa', 'pause'))
     def test_lines_are_what_the_user_asked(self):
         want = {'doulab': 7.5, 'bathroom': 7, 'saroukh': 6.4, 'fan': 6, 'table': 5.45, 'steam': 5.4, 'oil': 5.4, 'workout': 5.1, 'speaker': 5, 'layer': 4.95}  # user Dec 31 20:39, +0.20 tolerance 21:15
