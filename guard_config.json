@@ -90,8 +90,7 @@
     },
     "chaffat": {
       "sku": [
-        "SA030104MUO399",
-        "SA030401SHMS02"
+        "SA030104MUO399"
       ],
       "words": [
         "chaffat"
@@ -120,7 +119,9 @@
       "line": 5.4
     },
     "fan": {
-      "sku": [],
+      "sku": [
+        "SA030401SHMS02"
+      ],
       "words": [
         "fan",
         "kawaya"
@@ -130,7 +131,7 @@
     },
     "layer": {
       "sku": [
-        "KADNEW699"
+        "SA030104KADNEW699"
       ],
       "words": [
         "layer"
