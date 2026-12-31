@@ -63,6 +63,27 @@ for op in ops:
         c, j = call('GET', f"{B}/adaccounts/{op['account']}"); o = j['adaccounts'][0]['adaccount'] if c == 200 else {}
         print('DIAG account', {k: o.get(k) for k in ('status','currency','funding_source_ids','advertiser','billing_type','test','regulations')})
         continue
+    if op['type'] == 'rename_campaigns':
+        for cid, newname in op['map'].items():
+            c, j = call('GET', f"{B}/campaigns/{cid}")
+            if c != 200: print('REN_ERR', cid[:8], c); continue
+            o = j['campaigns'][0]['campaign']; old = o['name']
+            if old == newname: print('REN same', cid[:8]); continue
+            o['name'] = newname
+            c2, j2 = call('PUT', f"{B}/adaccounts/{o['ad_account_id']}/campaigns", {'campaigns': [o]})
+            ok = c2 == 200 and j2['campaigns'][0]['sub_request_status'] == 'SUCCESS'
+            c3, j3 = call('GET', f"{B}/campaigns/{cid}"); r = j3['campaigns'][0]['campaign'] if c3 == 200 else {}
+            print('REN', cid[:8], 'ok' if ok else 'FAIL ' + str(j2)[:200], json.dumps(old), '->', json.dumps(r.get('name')), r.get('status'))
+        continue
+    if op['type'] == 'creative_urls':
+        for aid in op['ids']:
+            c, j = call('GET', f"{B}/ads/{aid}")
+            if c != 200: print('CU_ERR', aid[:8]); continue
+            cr = j['ads'][0]['ad'].get('creative_id'); c2, j2 = call('GET', f"{B}/creatives/{cr}")
+            o = j2['creatives'][0]['creative'] if c2 == 200 else {}
+            wp = o.get('web_view_properties') or {}
+            print('CU', aid[:8], cr[:8], wp.get('url'))
+        continue
     if op['type'] == 'show_squads':
         for sid in op['ids']:
             c, j = call('GET', f"{B}/adsquads/{sid}")
