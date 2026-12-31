@@ -1,0 +1,75 @@
+[
+ {
+  "template_campaign": "9202f283-0ff0-4444-bded-790bf3c4335c",
+  "template_squad": "91f4c01a-777b-4c20-8d60-d43438c72eda",
+  "template_ad": "9e468ffc-d7d4-43c0-9313-fac03c458fb5",
+  "url": "https://www.souqlak.store/products/saroukh-souk",
+  "name": "saroukh - target - SA050402SZ0099 - CLD",
+  "bid_micro": 3900000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "saroukh a1 12-31 CLD",
+    "02818221-4c38-43c1-be76-a8e20407cb94",
+    "صاروخ لاسلكي 500 واط بدون أسلاك"
+   ],
+   [
+    "saroukh a2 12-31 CLD",
+    "321510f5-07db-48d3-aee9-57b90fc66150",
+    "اقطع واجلخ بسهولة وبدون تعب"
+   ],
+   [
+    "saroukh a3 12-31 CLD",
+    "ca9ef24b-521c-4a8d-b941-c2c438dc30d0",
+    "ضمان سنة على صاروخك اللاسلكي"
+   ],
+   [
+    "saroukh a4 12-31 CLD",
+    "a05d1dca-a91f-4123-95e5-c05ff76f4860",
+    "شغلك أسرع مع قوة 500 واط"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "c04710bf-ea2d-445d-88e0-8307877f822b",
+  "template_squad": "0e8ef97a-e53f-42e3-afaa-330bcc0c23c5",
+  "template_ad": "ac681524-e194-47e7-985c-09a2fa5602be",
+  "url": "https://www.souqlak.store/products/bathroom",
+  "name": "bathroom - target - SA030104CSNEW0099 - CLD",
+  "bid_micro": 3900000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "bathroom a1 12-31 CLD",
+    "b74d1bb3-b933-4b45-9f61-305ba4555ec3",
+    "منظم زاوية الحمام بـ 4 أرفف"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "url": "https://www.souqlak.store/products/table",
+  "name": "table - target - SA05100130099 - CLD",
+  "bid_micro": 3900000,
+  "daily_budget_micro": 40000000,
+  "ads": [
+   [
+    "table a1 12-31 CLD",
+    "7f407393-6f4a-4a33-b07c-f367decd34a4",
+    "طاولة نار قابلة للطي للخارج"
+   ],
+   [
+    "table a2 12-31 CLD",
+    "dfd0613b-4c00-4ce7-8727-29f8ceabbb92",
+    "طاولة شواء خشبية للمّة أحلى"
+   ],
+   [
+    "table a3 12-31 CLD",
+    "23639aab-deab-47ec-9741-7811e9268e81",
+    "جلستك البرية أحلى مع طاولة النار"
+   ]
+  ]
+ }
+]
