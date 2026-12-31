@@ -32,10 +32,11 @@ class Rules(unittest.TestCase):
         self.assertIsNone(self.d({H - 3: (9.9, 0)}, win=True)[1]); self.assertEqual(self.d({H - 3: (10, 0)}, win=True), ('zero', 'pause'))
     def test_one_order(self): self.assertIsNone(self.d({H - 3: (13.9, 1)})[1]); self.assertEqual(self.d({H - 3: (14, 1)}, 'doulab'), ('one', 'pause'))
     def test_line_per_product(self):
-        self.assertIsNone(self.d({H - 5: (18, 3)}, 'oil')[1]); self.assertEqual(self.d({H - 5: (18.3, 3)}, 'oil'), ('cpa', 'pause'))
-        self.assertIsNone(self.d({H - 5: (21, 3)}, 'doulab')[1]); self.assertEqual(self.d({H - 5: (21.3, 3)}, 'doulab'), ('cpa', 'pause'))
+        self.assertIsNone(self.d({H - 5: (16, 3)}, 'oil')[1]); self.assertEqual(self.d({H - 5: (16.3, 3)}, 'oil'), ('cpa', 'pause'))
+        self.assertIsNone(self.d({H - 5: (22.5, 3)}, 'doulab')[1]); self.assertEqual(self.d({H - 5: (22.8, 3)}, 'doulab'), ('cpa', 'pause'))
     def test_lines_are_what_the_user_asked(self):
-        for k, p in P.items(): self.assertEqual(p['line'], 7 if p['breakeven'] >= 8 else 6, msg=k)
+        want = {'doulab': 7.5, 'bathroom': 7, 'saroukh': 6.4, 'fan': 6, 'table': 5.45, 'steam': 5.4, 'oil': 5.4, 'workout': 5.1, 'speaker': 5, 'layer': 4.95}  # user Dec 31 20:39
+        for k, v in want.items(): self.assertEqual(P[k]['line'], v, msg=k)
     def test_last_hour_waits_for_its_orders(self):
         self.assertIsNone(self.d({H - 1: (6, 0), H: (3, 0)})[1])          # $9 spent, but only $2 of it is an hour old
         self.assertEqual(self.d({H - 2: (7, 0), H - 1: (3, 0)})[1], 'pause')  # $7 + a third of $3
@@ -47,7 +48,7 @@ class Rules(unittest.TestCase):
         w = lambda *x: G.is_winner(x, P['steam'], R); self.assertTrue(w(50, 10)); self.assertFalse(w(60, 10)); self.assertFalse(w(10, 4)); self.assertFalse(w(0, 0))
     def test_person_switched_on(self): self.assertIsNone(self.d({H - 6: (15, 0), H - 1: (4, 0)}, since=H - 2)[1])
     def test_products(self):
-        for n, k in {'remix 2 - oil - target - SA040501FPTO0099 - CLD': 'oil', 'layer - new vids - CLD': 'other', 'high bd - workout clone - target - SA050201GTGM99 - CLD': 'workout', 'saroukh - new vids': 'saroukh', 'chaffat - x': 'chaffat'}.items():
+        for n, k in {'remix 2 - oil - target - SA040501FPTO0099 - CLD': 'oil', 'layer - new vids - CLD': 'layer', 'high bd - workout clone - target - SA050201GTGM99 - CLD': 'workout', 'saroukh - new vids': 'saroukh', 'chaffat - x': 'chaffat'}.items():
             self.assertEqual(G.product_of(n, P), k)
 class Runs(unittest.TestCase):
     def test_late_orders_from_day_total(self):
