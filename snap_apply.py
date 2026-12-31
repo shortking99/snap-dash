@@ -19,6 +19,23 @@ def call(m, url, body=None):
 B = 'https://adsapi.snapchat.com/v1'
 ops = json.load(open(sys.argv[1]))
 for op in ops:
+    if op['type'] == 'dump_ads':
+        for cid in op['ids']:
+            c, j = call('GET', f"{B}/campaigns/{cid}/ads?limit=1000")
+            if c != 200: print('ADSDUMP_ERR', cid[:8], c, str(j)[:200]); continue
+            for x in j.get('ads', []):
+                a = x['ad']; print('ADSDUMP', json.dumps({'c': cid, 'id': a['id'], 'n': a.get('name'), 's': a.get('status'), 'sq': a.get('ad_squad_id'), 'd': a.get('delivery_status')}))
+        continue
+    if op['type'] == 'ad_status':
+        for aid in op['ids']:
+            c, j = call('GET', f"{B}/ads/{aid}")
+            if c != 200: print('AD_ERR', aid[:8], c); continue
+            a = j['ads'][0]['ad']; old = a['status']; a['status'] = op['status']
+            c2, j2 = call('PUT', f"{B}/adsquads/{a['ad_squad_id']}/ads", {'ads': [a]})
+            ok = c2 == 200 and j2['ads'][0]['sub_request_status'] == 'SUCCESS'
+            c3, j3 = call('GET', f"{B}/ads/{aid}")
+            print('ADSET', aid[:8], old, '->', op['status'], 'ok' if ok else ('FAIL ' + str(j2)[:200]), 'now', j3['ads'][0]['ad']['status'] if c3 == 200 else '?')
+        continue
     if op['type'] == 'show_squads':
         for sid in op['ids']:
             c, j = call('GET', f"{B}/adsquads/{sid}")
