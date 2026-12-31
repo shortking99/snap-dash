@@ -39,3 +39,8 @@ for cid in ops.get('campaigns', []):
     for a in pages(f'/v1/campaigns/{cid}/ads', 'ads'):
         a = a['ad']; c0 = get(f"{B}/v1/creatives/{a['creative_id']}")['creatives'][0]['creative']
         print('LIVE', cid[:8], a['name'], a['status'], '|', c0['headline'], '|', c0['web_view_properties']['url'])
+for crid in ops.get('creatives', []):
+    c0 = get(f"{B}/v1/creatives/{crid}")['creatives'][0]['creative']
+    m = get(f"{B}/v1/media/{c0['top_snap_media_id']}")
+    m0 = m.get('media', [{}])[0].get('media', {}) if m else {}
+    print('CREA', crid, '|', c0.get('name'), '|', c0.get('headline'), '|', c0['top_snap_media_id'], m0.get('name'), m0.get('duration_in_ms'), m0.get('file_size_in_bytes'), '|', c0['web_view_properties']['url'], '|', c0.get('review_status'))
