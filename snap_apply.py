@@ -75,6 +75,21 @@ for op in ops:
             c3, j3 = call('GET', f"{B}/campaigns/{cid}"); r = j3['campaigns'][0]['campaign'] if c3 == 200 else {}
             print('REN', cid[:8], 'ok' if ok else 'FAIL ' + str(j2)[:200], json.dumps(old), '->', json.dumps(r.get('name')), r.get('status'))
         continue
+    if op['type'] == 'campaign_urls':
+        for cid in op['ids']:
+            c, j = call('GET', f"{B}/campaigns/{cid}/ads?limit=50")
+            if c != 200: print('CURL_ERR', cid[:8], c); continue
+            seen = {}
+            for x in j.get('ads', [])[:50]:
+                a = x['ad']; cr = a.get('creative_id')
+                if cr in seen: continue
+                c2, j2 = call('GET', f"{B}/creatives/{cr}")
+                o = j2['creatives'][0]['creative'] if c2 == 200 else {}
+                wp = o.get('web_view_properties') or {}
+                seen[cr] = (wp.get('url') or '').split('?')[0].replace('https://www.souqlak.store', '').replace('https://souqlak.store', '')
+                if len(seen) >= 3: break
+            print('CURL', cid[:8], json.dumps(sorted(set(seen.values()))))
+        continue
     if op['type'] == 'creative_urls':
         for aid in op['ids']:
             c, j = call('GET', f"{B}/ads/{aid}")
