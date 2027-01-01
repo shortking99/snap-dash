@@ -1,0 +1,82 @@
+[
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "url": "https://www.souqlak.store/products/5-role",
+  "name": "doulab - v1 dlb - target - SA0305012099 - CLD",
+  "ads": [
+   [
+    "doulab v1 dlb 01-01 - CLD",
+    "bc5b0187-739f-478f-9a58-88673a3d0e70",
+    "رتّبي ملابسك في دقايق"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "url": "https://www.souqlak.store/products/5-role",
+  "name": "doulab - old 1 - target - SA0305012099 - CLD",
+  "ads": [
+   [
+    "doulab old 1 01-01 - CLD",
+    "afc737a4-8362-4f32-b183-f3968cd45abc",
+    "ديولاب مرتب لكل الأغراض"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "url": "https://www.souqlak.store/products/5-role",
+  "name": "doulab - dlb 3 - target - SA0305012099 - CLD",
+  "ads": [
+   [
+    "doulab dlb 3 01-01 - CLD",
+    "b3154784-dc8e-429e-ba4f-d1681ec63c8d",
+    "وفّري مساحة في بيتك"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "url": "https://www.souqlak.store/products/5-role",
+  "name": "doulab - dlb new - target - SA0305012099 - CLD",
+  "ads": [
+   [
+    "doulab dlb new 01-01 - CLD",
+    "bf275806-372a-4b60-a7b8-88e8a61cc956",
+    "تنظيم أنيق وبدون تعب"
+   ]
+  ]
+ },
+ {
+  "template_campaign": "7a40b225-cfde-439a-a50a-259dcd356cf8",
+  "template_squad": "2dd6182c-1f60-4ab2-a962-a2558032b585",
+  "template_ad": "cc69ee5b-e2eb-4ddc-9b46-ca413293ff0e",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "url": "https://www.souqlak.store/products/5-role",
+  "name": "doulab - refresh - target - SA0305012099 - CLD",
+  "ads": [
+   [
+    "doulab refresh 01-01 - CLD",
+    "f6a0aa8a-86db-4596-b6bc-87760d901c91",
+    "كل شيء في مكانه"
+   ]
+  ]
+ }
+]
