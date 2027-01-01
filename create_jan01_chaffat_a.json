@@ -1,0 +1,32 @@
+[
+ {
+  "template_campaign": "3aa118f8-d666-4bec-84b8-e0ee66649a2b",
+  "template_squad": "b78a8615-dd1a-4fb2-a771-041ab1171ecb",
+  "template_ad": "010e0496-84f1-456d-b109-a88cdf65a7b6",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "name": "chaffat - new vids - target - (01-01) - SA030401SHMS02 - CLD",
+  "ads": [
+   [
+    "chaffat hook 1 01-01 - CLD",
+    "0ea01ae2-9f71-4026-93aa-10f22bc351f9",
+    "شفاط صغير يطرد الريحة في ثواني"
+   ],
+   [
+    "chaffat hook 2 01-01 - CLD",
+    "f473beee-222d-4f74-b5e1-6f613cb7bc98",
+    "مطبخك بدون دخان ولا ريحة قلي"
+   ],
+   [
+    "chaffat hook 3 01-01 - CLD",
+    "fd64f9be-2c48-411f-b757-765d29788af4",
+    "وداعاً للريحة اللي تعلق بالبيت"
+   ],
+   [
+    "chaffat hook 4 01-01 - CLD",
+    "48ba50eb-ddcb-41f2-b27f-2d4013e84c77",
+    "هواء نقي في بيتك بلمسة زر"
+   ]
+  ]
+ }
+]
