@@ -1,0 +1,33 @@
+[
+ {
+  "template_campaign": "3aa118f8-d666-4bec-84b8-e0ee66649a2b",
+  "template_squad": "b78a8615-dd1a-4fb2-a771-041ab1171ecb",
+  "template_ad": "010e0496-84f1-456d-b109-a88cdf65a7b6",
+  "bid_micro": 3500000,
+  "daily_budget_micro": 45000000,
+  "name": "chaffat - new vids - target - (01-01) - SA030401SHMS02 - CLD set2",
+  "ads": [
+   [
+    "chaffat hook 5 01-01 - CLD",
+    "b4539c64-580e-4e1c-be5e-2b29e7d954a6",
+    "جرّبي الشفاط اللي الكل يسأل عنه"
+   ],
+   [
+    "chaffat hook 6 01-01 - CLD",
+    "c8bab609-7389-4cd1-82a6-9e2e8d7d90c4",
+    "شفاط قوي يسحب الدخان والروائح"
+   ],
+   [
+    "chaffat hook 7 01-01 - CLD",
+    "c8ffd00a-f62c-429e-a01c-e110fb26ff3b",
+    "شفاط 4 بوصة والتوصيل لين بابك"
+   ],
+   [
+    "chaffat hook 8 01-01 - CLD",
+    "a36177fb-cea3-4b81-8bdf-6fcde9f83495",
+    "خلّي بيتك ريحته نظيفة كل يوم"
+   ]
+  ],
+  "campaign_id": "35a457c8-a9d2-4d3d-88e9-cff758306405"
+ }
+]
