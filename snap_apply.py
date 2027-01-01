@@ -24,7 +24,7 @@ for op in ops:
             c, j = call('GET', f"{B}/campaigns/{cid}/ads?limit=1000")
             if c != 200: print('ADSDUMP_ERR', cid[:8], c, str(j)[:200]); continue
             for x in j.get('ads', []):
-                a = x['ad']; print('ADSDUMP', json.dumps({'c': cid, 'id': a['id'], 'n': a.get('name'), 's': a.get('status'), 'sq': a.get('ad_squad_id'), 'd': a.get('delivery_status')}))
+                a = x['ad']; print('ADSDUMP', json.dumps({'c': cid, 'id': a['id'], 'n': a.get('name'), 's': a.get('status'), 'sq': a.get('ad_squad_id'), 'cr': a.get('creative_id'), 'd': a.get('delivery_status')}))
         continue
     if op['type'] == 'ad_status':
         for aid in op['ids']:
@@ -83,6 +83,13 @@ for op in ops:
             o = j2['creatives'][0]['creative'] if c2 == 200 else {}
             wp = o.get('web_view_properties') or {}
             print('CU', aid[:8], cr[:8], wp.get('url'))
+        continue
+    if op['type'] == 'creative_info':
+        for crid in op['ids']:
+            c, j = call('GET', f"{B}/creatives/{crid}")
+            o = j['creatives'][0]['creative'] if c == 200 else {}
+            wp = o.get('web_view_properties') or {}
+            print('CRINFO', json.dumps({'id': crid, 'n': o.get('name'), 'h': o.get('headline'), 'm': o.get('top_snap_media_id'), 'u': wp.get('url'), 'b': o.get('brand_name')}))
         continue
     if op['type'] == 'show_squads':
         for sid in op['ids']:
