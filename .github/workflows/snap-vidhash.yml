@@ -13,7 +13,7 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q cryptography
+      - run: sudo apt-get install -y -qq ffmpeg && pip install -q cryptography
       - run: python3 snap_vidhash.py "$OPS"
         env:
           OPS: ${{ inputs.ops }}
