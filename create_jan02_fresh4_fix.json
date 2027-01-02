@@ -1,0 +1,56 @@
+[
+ {
+  "template_campaign": "eeaa4f13-2e82-3e62-9e1c-186e5cb24263",
+  "template_squad": "b5d69f5a-8b7e-3890-8d62-b2167f0adc73",
+  "template_ad": "418118cf-e2bf-3619-b2ec-aeffc38c40da",
+  "url": "https://www.souqlak.store/products/steam-cld",
+  "name": "fresh win 4 - steam - target - SA030107TAG799 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "steam fresh4 v4 01-02 - CLD",
+    "6ed6cc51-58fb-4d25-b4f1-bfb8443ce3a5",
+    "دهون المطبخ؟ خلّ البخار يتكفّل"
+   ]
+  ],
+  "campaign_id": "80765530-f31b-4635-998a-31af77f0a47d",
+  "squad_id": "79f664a6-a387-4d0e-8b9f-e1cd542871f8"
+ },
+ {
+  "template_campaign": "7d9c94ca-7c47-45b8-8ebe-c9bb2e66ec68",
+  "template_squad": "d704f2c7-c397-4a2a-8287-1a2c022e6d4f",
+  "template_ad": "19aed65e-65a0-4c92-a6db-d236e82e7d3a",
+  "url": "https://www.souqlak.store/products/AirExtractor",
+  "name": "fresh win 4 - fan 4in - target - SA030401SHMS02 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "fan fresh4 a 01-02 - CLD",
+    "3ccd187f-8120-4a48-ac75-0e7e03f38a5e",
+    "ريحة الطبخ؟ خلّ الشفاط يسحبها"
+   ]
+  ],
+  "campaign_id": "4ed2f3cb-831f-4606-a773-c2ae0ea054a8",
+  "squad_id": "d95675cb-dce9-4931-aa9a-0eeaa892456c"
+ },
+ {
+  "template_campaign": "c04710bf-ea2d-445d-88e0-8307877f822b",
+  "template_squad": "0e8ef97a-e53f-42e3-afaa-330bcc0c23c5",
+  "template_ad": "ac681524-e194-47e7-985c-09a2fa5602be",
+  "url": "https://www.souqlak.store/products/bathroom",
+  "name": "fresh win 4 - bathroom - target - SA030104CSNEW0099 - CLD",
+  "bid_micro": 3000000,
+  "daily_budget_micro": 45000000,
+  "ads": [
+   [
+    "bath fresh4 121b 01-02 - CLD",
+    "b74d1bb3-b933-4b45-9f61-305ba4555ec3",
+    "شامبوهات بكل مكان؟ لمّها بزاوية"
+   ]
+  ],
+  "campaign_id": "03cc7c6b-6252-46ab-ace3-7387770a807b",
+  "squad_id": "bbdf227d-edc2-4120-ba22-71da64a195ff"
+ }
+]
